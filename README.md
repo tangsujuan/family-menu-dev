@@ -1,6 +1,10 @@
-# 云开发 quickstart
+# family-menu-dev
 
-这是云开发的快速启动指引，其中演示了如何上手使用云开发的三大基础能力：
+想做一个微信小程序：田螺老王子今天吃什么
+
+## 当前工程说明
+
+当前代码基于微信云开发 quickstart 模板初始化，演示云开发的三大基础能力：
 
 - 数据库：一个既可在小程序前端操作，也能在云函数中读写的 JSON 文档型数据库
 - 文件存储：在小程序前端直接上传/下载云端文件，在云开发控制台可视化管理
@@ -9,4 +13,3 @@
 ## 参考文档
 
 - [云开发文档](https://developers.weixin.qq.com/miniprogram/dev/wxcloud/basis/getting-started.html)
-
