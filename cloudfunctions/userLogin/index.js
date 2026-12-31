@@ -5,7 +5,31 @@
  */
 const { cloud, db, getBeijingNow, getConfig } = require('./auth.js');
 
-exports.main = async () => {
+/** 更新微信头像与昵称（客户端通过 chooseAvatar + type=nickname 获取后提交） */
+async function updateProfile(OPENID, event) {
+  const nickname = String(event.nickname || '').trim().slice(0, 30);
+  const avatarUrl = String(event.avatarUrl || '').trim().slice(0, 500);
+  if (!nickname && !avatarUrl) throw new Error('请先选择头像或填写昵称');
+
+  const patch = { updatedAt: db.serverDate() };
+  if (nickname) patch.nickname = nickname;
+  if (avatarUrl) {
+    if (!/^cloud:\/\//.test(avatarUrl) && !/^https?:\/\//.test(avatarUrl)) {
+      throw new Error('头像地址不合法');
+    }
+    patch.avatarUrl = avatarUrl;
+  }
+
+  const res = await db.collection('users').where({ openid: OPENID }).update({ data: patch });
+  if (!res.stats || !res.stats.updated) throw new Error('用户记录不存在，请重新进入小程序');
+  const { data } = await db.collection('users').where({ openid: OPENID }).limit(1).get();
+  return {
+    nickname: (data[0] && data[0].nickname) || '',
+    avatarUrl: (data[0] && data[0].avatarUrl) || ''
+  };
+}
+
+exports.main = async (event = {}) => {
   const { OPENID } = cloud.getWXContext();
   if (!OPENID) throw new Error('未获取到微信身份');
 
@@ -54,6 +78,10 @@ exports.main = async () => {
     }
     await db.collection('users').doc(user._id).update({ data: patch });
     user = Object.assign({}, user, patch);
+  }
+
+  if (event.action === 'updateProfile') {
+    return { code: 0, data: await updateProfile(OPENID, event) };
   }
 
   return {

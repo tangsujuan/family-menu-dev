@@ -72,6 +72,7 @@ async function getMembers() {
       _id: m._id,
       openid: m.openid,
       nickname: m.nickname || '家庭成员',
+      avatarUrl: m.avatarUrl || '',
       role: m.role,
       status: m.status,
       createdAt: m.createdAt

@@ -49,6 +49,11 @@
   color: var(--color-brown);
 }
 
+.member-name {
+  flex: 1;
+  min-width: 0;
+}
+
 .qty-badge {
   font-size: 30rpx;
   font-weight: 700;

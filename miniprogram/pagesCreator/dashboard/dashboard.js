@@ -4,7 +4,7 @@ const { call, toastError } = require('../../utils/cloud.js');
 Page({
   data: {
     familyName: '',
-    stats: { activeDishes: 0, pendingDishes: 0 }
+    stats: { activeDishes: 0, pendingDishes: 0, pendingFeedback: 0 }
   },
 
   async onShow() {
@@ -16,8 +16,15 @@ Page({
         return;
       }
       this.setData({ familyName: user.familyName || '田螺老王子的饭桌' });
-      const stats = await call('dishService', 'stats');
-      this.setData({ stats: stats || { activeDishes: 0, pendingDishes: 0 } });
+      const [dishStats, fbRes, sgRes] = await Promise.all([
+        call('dishService', 'stats'),
+        call('feedbackService', 'list', { status: 'pending' }),
+        call('suggestionService', 'list', { status: 'pending' })
+      ]);
+      const pendingFeedback = ((fbRes && fbRes.list) || []).length + ((sgRes && sgRes.list) || []).length;
+      this.setData({
+        stats: Object.assign({ activeDishes: 0, pendingDishes: 0 }, dishStats || {}, { pendingFeedback })
+      });
     } catch (err) {
       toastError(err);
     }
@@ -44,6 +51,6 @@ Page({
   },
 
   goFeedback() {
-    wx.showToast({ title: '下一步接入：意见与新菜建议', icon: 'none' });
+    wx.navigateTo({ url: '/pagesCreator/feedback/feedback' });
   }
 });

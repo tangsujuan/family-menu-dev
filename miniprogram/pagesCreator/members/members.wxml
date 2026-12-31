@@ -11,7 +11,8 @@
     <view class="section-title">家庭成员（{{list.length}}）</view>
     <view wx:if="{{!list.length}}" class="empty">暂无成员</view>
     <view class="item" wx:for="{{list}}" wx:key="_id">
-      <view class="avatar {{item.role === 'creator' ? 'creator' : ''}}">{{item.role === 'creator' ? '王' : '家'}}</view>
+      <image wx:if="{{item.avatarUrl}}" class="avatar-img" src="{{item.avatarUrl}}" mode="aspectFill" />
+      <view wx:else class="avatar {{item.role === 'creator' ? 'creator' : ''}}">{{item.role === 'creator' ? '王' : '家'}}</view>
       <view class="info">
         <view class="row">
           <text class="name">{{item.nickname}}</text>

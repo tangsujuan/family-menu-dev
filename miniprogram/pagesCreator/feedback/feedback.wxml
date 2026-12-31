@@ -1,0 +1,63 @@
+<view class="page-wrap">
+  <view class="tabs top-tabs">
+    <view class="tab {{tab === 'feedback' ? 'active' : ''}}" data-tab="feedback" bindtap="onTab">菜品意见</view>
+    <view class="tab {{tab === 'suggestion' ? 'active' : ''}}" data-tab="suggestion" bindtap="onTab">新菜建议</view>
+  </view>
+
+  <block wx:if="{{tab === 'feedback'}}">
+    <view class="tabs filter-tabs">
+      <view class="tab {{fbStatus === item.value ? 'active' : ''}}" wx:for="{{fbFilters}}" wx:key="value"
+            data-value="{{item.value}}" bindtap="onFbFilter">{{item.label}}</view>
+    </view>
+    <view wx:if="{{!feedbackList.length && !loading}}" class="card empty">暂无菜品意见</view>
+    <view class="card item-card" wx:for="{{feedbackList}}" wx:key="_id">
+      <view class="row">
+        <image wx:if="{{item.avatarUrl}}" class="avatar-img" src="{{item.avatarUrl}}" mode="aspectFill" />
+        <view wx:else class="avatar-fallback">{{item.avatarInitial}}</view>
+        <view class="info">
+          <view class="row">
+            <text class="name">{{item.nickname}}</text>
+            <text class="tag {{item.status === 'pending' ? '' : 'tag-gray'}}">{{item.statusText}}</text>
+          </view>
+          <view class="muted meta">{{item.dishName}} · {{item.typeText}}{{item.stars ? ' · ' + item.stars : ''}} · {{item.createdAtText}}</view>
+        </view>
+      </view>
+      <view class="body">{{item.content}}</view>
+      <view wx:if="{{item.reply}}" class="reply">已回复：{{item.reply}}</view>
+      <view class="ops" wx:if="{{item.status === 'pending'}}">
+        <text class="op" data-id="{{item._id}}" data-name="{{item.nickname}}" bindtap="onReply">回复并处理</text>
+        <text class="op danger" data-id="{{item._id}}" bindtap="onArchive">归档</text>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="tabs filter-tabs">
+      <view class="tab {{sgStatus === item.value ? 'active' : ''}}" wx:for="{{sgFilters}}" wx:key="value"
+            data-value="{{item.value}}" bindtap="onSgFilter">{{item.label}}</view>
+    </view>
+    <view wx:if="{{!suggestionList.length && !loading}}" class="card empty">暂无新菜建议</view>
+    <view class="card item-card" wx:for="{{suggestionList}}" wx:key="_id">
+      <view class="row">
+        <image wx:if="{{item.avatarUrl}}" class="avatar-img" src="{{item.avatarUrl}}" mode="aspectFill" />
+        <view wx:else class="avatar-fallback">{{item.avatarInitial}}</view>
+        <view class="info">
+          <view class="row">
+            <text class="name">{{item.nickname}}</text>
+            <text class="tag {{item.status === 'pending' ? '' : 'tag-gray'}}">{{item.statusText}}</text>
+          </view>
+          <view class="muted meta">{{item.createdAtText}}</view>
+        </view>
+      </view>
+      <view class="dish-name">想吃的菜：{{item.name}}</view>
+      <view wx:if="{{item.description}}" class="body">做法线索：{{item.description}}</view>
+      <view wx:if="{{item.reason}}" class="body">理由：{{item.reason}}</view>
+      <image wx:if="{{item.imageFileID}}" class="preview" src="{{item.imageFileID}}" mode="aspectFill" />
+      <view wx:if="{{item.reviewNote}}" class="reply">审核备注：{{item.reviewNote}}</view>
+      <view class="ops" wx:if="{{item.status === 'pending'}}">
+        <text class="op" data-id="{{item._id}}" data-decision="adopted" data-name="{{item.name}}" bindtap="onReview">采纳</text>
+        <text class="op danger" data-id="{{item._id}}" data-decision="rejected" data-name="{{item.name}}" bindtap="onReview">驳回</text>
+      </view>
+    </view>
+  </block>
+</view>

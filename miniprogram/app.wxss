@@ -233,3 +233,31 @@ view, text, image, button, input {
 .op.danger {
   color: var(--color-danger);
 }
+
+.avatar-img {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: #F4EADF;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.avatar-img.lg {
+  width: 96rpx;
+  height: 96rpx;
+}
+
+.avatar-fallback {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #FFFFFF;
+  font-size: 30rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}

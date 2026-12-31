@@ -29,8 +29,10 @@
       <view class="muted">按菜品汇总与做法</view>
     </view>
     <view class="grid-item card" bindtap="goFeedback">
-      <view class="grid-title">意见与建议</view>
-      <view class="muted">处理反馈（下一步）</view>
+      <view class="grid-title">
+        意见与建议<text class="badge" wx:if="{{stats.pendingFeedback > 0}}">{{stats.pendingFeedback}}</text>
+      </view>
+      <view class="muted">回复菜品意见、审核新菜建议</view>
     </view>
   </view>
 </view>

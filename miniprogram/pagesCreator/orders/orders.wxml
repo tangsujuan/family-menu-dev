@@ -65,7 +65,9 @@
     <view wx:if="{{!memberOrders.length && !loading}}" class="card empty">该日期/餐次暂无成员报菜</view>
     <view class="card member-card" wx:for="{{memberOrders}}" wx:key="_id">
       <view class="row">
-        <view class="name">{{item.nickname || '家庭成员'}}</view>
+        <image wx:if="{{item.avatarUrl}}" class="avatar-img" src="{{item.avatarUrl}}" mode="aspectFill" />
+        <view wx:else class="avatar-fallback">{{item.avatarInitial}}</view>
+        <view class="name member-name">{{item.nickname || '家庭成员'}}</view>
         <text class="tag tag-gray">{{item.mealText}} · {{item.itemCount}} 份</text>
       </view>
       <view class="muted" style="margin-top:6rpx;">提交于 {{item.timeText}}</view>

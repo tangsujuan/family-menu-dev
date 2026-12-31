@@ -1,0 +1,75 @@
+.top-tabs {
+  margin-bottom: 20rpx;
+}
+
+.filter-tabs {
+  margin-bottom: 20rpx;
+}
+
+.item-card {
+  margin-bottom: 20rpx;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+  margin-left: 18rpx;
+}
+
+.name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-brown);
+  flex: 1;
+}
+
+.meta {
+  font-size: 24rpx;
+  margin-top: 4rpx;
+}
+
+.dish-name {
+  margin-top: 16rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.body {
+  font-size: 26rpx;
+  color: var(--color-text);
+  line-height: 1.6;
+  margin-top: 12rpx;
+  word-break: break-all;
+}
+
+.reply {
+  margin-top: 12rpx;
+  padding: 12rpx 16rpx;
+  background: var(--color-primary-light);
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  color: var(--color-brown);
+  line-height: 1.5;
+}
+
+.preview {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 16rpx;
+  margin-top: 14rpx;
+  background: #F4EADF;
+}
+
+.ops {
+  margin-top: 16rpx;
+  padding-top: 12rpx;
+  border-top: 1rpx dashed var(--color-border);
+}
+
+.empty {
+  text-align: center;
+  color: var(--color-text-secondary);
+  padding: 60rpx 0;
+  font-size: 26rpx;
+}

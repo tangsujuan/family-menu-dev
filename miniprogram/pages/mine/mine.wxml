@@ -1,10 +1,24 @@
 <view class="page-wrap">
   <view class="card profile">
-    <view class="avatar">{{user && user.role === 'creator' ? '王' : '家'}}</view>
-    <view>
+    <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+      <image wx:if="{{user && user.avatarUrl}}" class="avatar-img lg" src="{{user.avatarUrl}}" mode="aspectFill" />
+      <view wx:else class="avatar">{{user && user.role === 'creator' ? '王' : '家'}}</view>
+    </button>
+    <view class="profile-info">
       <view class="name">{{user && user.nickname ? user.nickname : '家庭成员'}}</view>
       <view class="muted">{{user && user.role === 'creator' ? '创建者' : '使用者'}} · {{familyName}}</view>
     </view>
+  </view>
+
+  <view class="card block">
+    <view class="section-title">微信头像与昵称</view>
+    <view class="muted profile-tip">点上方头像可选微信头像；昵称输入框点「使用微信昵称」即可一键填入。保存后，成员列表、报菜汇总和意见反馈都会显示你的微信头像与名称。</view>
+    <view class="field">
+      <view class="field-label">微信昵称</view>
+      <input class="field-input" type="nickname" value="{{nickname}}" placeholder="点击输入或使用微信昵称"
+             maxlength="30" bindinput="onNicknameInput" bindblur="onNicknameBlur" bindconfirm="onNicknameBlur" />
+    </view>
+    <button class="btn-ghost save-btn" bindtap="onSaveNickname">保存昵称</button>
   </view>
 
   <view class="card block" wx:if="{{user && user.role === 'creator'}}">

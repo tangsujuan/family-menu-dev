@@ -1,1 +1,106 @@
-<view class="page-wrap"><view class="card"><view class="section-title">菜品意见与新菜建议</view><view class="muted">Step 5 接入</view></view></view>
+<view class="page-wrap">
+  <view class="tabs top-tabs">
+    <view class="tab {{tab === 'feedback' ? 'active' : ''}}" data-tab="feedback" bindtap="onTab">菜品意见</view>
+    <view class="tab {{tab === 'suggestion' ? 'active' : ''}}" data-tab="suggestion" bindtap="onTab">新菜建议</view>
+  </view>
+
+  <block wx:if="{{tab === 'feedback'}}">
+    <view class="card">
+      <view class="section-title">给菜品提意见</view>
+      <view class="field">
+        <view class="field-label">选择菜品</view>
+        <picker mode="selector" range="{{dishNames}}" value="{{dishIndex}}" bindchange="onDishChange">
+          <view class="field-input">{{dishIndex >= 0 ? dishNames[dishIndex] : '请选择菜品'}} ▾</view>
+        </picker>
+      </view>
+      <view class="field">
+        <view class="field-label">意见类型</view>
+        <picker mode="selector" range="{{types}}" range-key="label" value="{{typeIndex}}" bindchange="onTypeChange">
+          <view class="field-input">{{types[typeIndex].label}} ▾</view>
+        </picker>
+      </view>
+      <view class="field">
+        <view class="field-label">评分（可选）</view>
+        <view class="stars">
+          <text wx:for="{{[1,2,3,4,5]}}" wx:key="*this" class="star {{item <= rating ? 'on' : ''}}"
+                data-value="{{item}}" bindtap="onRatingTap">★</text>
+        </view>
+      </view>
+      <view class="field">
+        <view class="field-label">意见内容</view>
+        <textarea class="field-input textarea" value="{{content}}" placeholder="比如：太咸了、少放点糖、火候可以再久一点…"
+                  maxlength="500" bindinput="onContentInput" />
+      </view>
+      <button class="btn-primary submit-btn" loading="{{submitting}}" bindtap="onSubmitFeedback">提交意见</button>
+    </view>
+
+    <view class="card">
+      <view class="section-title">我提交的意见（{{feedbackList.length}}）</view>
+      <view wx:if="{{!feedbackList.length}}" class="empty">还没有提交过菜品意见</view>
+      <view class="item" wx:for="{{feedbackList}}" wx:key="_id">
+        <image wx:if="{{item.avatarUrl}}" class="avatar-img" src="{{item.avatarUrl}}" mode="aspectFill" />
+        <view wx:else class="avatar-fallback">{{item.avatarInitial}}</view>
+        <view class="info">
+          <view class="row">
+            <text class="name">{{item.nickname}}</text>
+            <text class="tag {{item.status === 'pending' ? 'tag-gray' : ''}}">{{item.statusText}}</text>
+          </view>
+          <view class="muted meta">{{item.dishName}} · {{item.typeText}}{{item.stars ? ' · ' + item.stars : ''}} · {{item.createdAtText}}</view>
+          <view class="body">{{item.content}}</view>
+          <view wx:if="{{item.reply}}" class="reply">创建者回复：{{item.reply}}</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="card">
+      <view class="section-title">提一道想吃的新菜</view>
+      <view class="muted form-tip">只要报菜名和想法就行；想上传完整图片和分步做法，请到「传菜品」页。</view>
+      <view class="field">
+        <view class="field-label">建议菜名</view>
+        <input class="field-input" value="{{name}}" placeholder="比如：蒜蓉粉丝蒸扇贝" maxlength="30"
+               bindinput="onNameInput" />
+      </view>
+      <view class="field">
+        <view class="field-label">做法线索（可选）</view>
+        <textarea class="field-input textarea" value="{{description}}" placeholder="想怎么做、需要哪些主料"
+                  maxlength="300" bindinput="onDescriptionInput" />
+      </view>
+      <view class="field">
+        <view class="field-label">想吃的理由（可选）</view>
+        <textarea class="field-input textarea short" value="{{reason}}" placeholder="比如：上次在外面吃到，想在家试试"
+                  maxlength="200" bindinput="onReasonInput" />
+      </view>
+      <view class="field">
+        <view class="field-label">参考图（可选）</view>
+        <view wx:if="{{imageFileID}}" class="preview-row">
+          <image class="preview" src="{{imageFileID}}" mode="aspectFill" />
+          <text class="op danger" bindtap="onRemoveImage">移除</text>
+        </view>
+        <button wx:else class="btn-ghost upload-btn" bindtap="onPickImage">选择参考图</button>
+      </view>
+      <button class="btn-primary submit-btn" loading="{{submitting}}" bindtap="onSubmitSuggestion">提交建议</button>
+    </view>
+
+    <view class="card">
+      <view class="section-title">我提的新菜建议（{{suggestionList.length}}）</view>
+      <view wx:if="{{!suggestionList.length}}" class="empty">还没有提过新菜建议</view>
+      <view class="item" wx:for="{{suggestionList}}" wx:key="_id">
+        <image wx:if="{{item.avatarUrl}}" class="avatar-img" src="{{item.avatarUrl}}" mode="aspectFill" />
+        <view wx:else class="avatar-fallback">{{item.avatarInitial}}</view>
+        <view class="info">
+          <view class="row">
+            <text class="name">{{item.nickname}}</text>
+            <text class="tag {{item.status === 'pending' ? 'tag-gray' : ''}}">{{item.statusText}}</text>
+          </view>
+          <view class="muted meta">{{item.createdAtText}}</view>
+          <view class="body">【{{item.name}}】{{item.description}}</view>
+          <view wx:if="{{item.reason}}" class="muted body">理由：{{item.reason}}</view>
+          <image wx:if="{{item.imageFileID}}" class="preview small" src="{{item.imageFileID}}" mode="aspectFill" />
+          <view wx:if="{{item.reviewNote}}" class="reply">创建者备注：{{item.reviewNote}}</view>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

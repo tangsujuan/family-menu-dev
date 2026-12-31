@@ -50,4 +50,19 @@ async function pickAndUploadDishImage() {
   }
 }
 
-module.exports = { chooseOneImage, uploadDishImage, pickAndUploadDishImage };
+/** 上传微信头像（chooseAvatar 返回的临时文件路径），返回 fileID */
+async function uploadAvatar(filePath) {
+  const m = /\.[a-zA-Z0-9]+$/.exec(filePath);
+  const ext = m ? m[0].toLowerCase() : '.png';
+  const cloudPath = `${storageBucket}/images/avatars/${Date.now()}_${Math.random().toString(36).slice(2, 8)}${ext}`;
+  try {
+    const res = await wx.cloud.uploadFile({ cloudPath, filePath });
+    return res.fileID;
+  } catch (e) {
+    const reason = (e && (e.errMsg || e.message)) || String(e || '未知错误');
+    console.error('[uploadAvatar] 头像上传失败', { cloudPath, filePath, error: e });
+    throw new Error('头像上传失败：' + reason.replace(/^cloud\.uploadFile:fail\s*/, '').slice(0, 80));
+  }
+}
+
+module.exports = { chooseOneImage, uploadDishImage, pickAndUploadDishImage, uploadAvatar };

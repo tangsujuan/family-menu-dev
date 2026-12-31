@@ -83,6 +83,7 @@ async function submit(event) {
     openid,
     userId: user._id,
     nickname: user.nickname || '',
+    avatarUrl: user.avatarUrl || '',
     items,
     status: items.length ? 'active' : 'cancelled',
     updatedAt: db.serverDate()
@@ -145,6 +146,7 @@ async function summary(event) {
       _id: o._id,
       openid: o.openid,
       nickname: name,
+      avatarUrl: o.avatarUrl || '',
       mealType: o.mealType,
       itemCount: items.reduce((s, i) => s + (Number(i.quantity) || 0), 0),
       items: items.map((i) => ({ dishId: i.dishId, dishName: i.dishName || '', quantity: Number(i.quantity) || 0, remark: i.remark || '' })),

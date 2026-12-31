@@ -29,6 +29,11 @@ App({
     if (this.globalData.user && this.globalData.user.status === 'active') {
       return this.globalData.user;
     }
+    return this.refreshUser();
+  },
+
+  /** 重新拉取登录态（含最新微信头像与昵称），用于资料更新后同步全局缓存 */
+  async refreshUser() {
     const res = await wx.cloud.callFunction({ name: 'userLogin', data: { action: 'login' } });
     const user = res.result && res.result.data;
     if (!user) throw new Error('登录返回数据为空');

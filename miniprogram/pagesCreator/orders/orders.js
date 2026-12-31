@@ -82,7 +82,8 @@ Page({
       }));
       const memberOrders = (res.memberOrders || []).map((m) => Object.assign({}, m, {
         mealText: MEAL_LABELS[m.mealType] || m.mealType,
-        timeText: hhmm(m.updatedAt)
+        timeText: hhmm(m.updatedAt),
+        avatarInitial: (m.nickname || '家').slice(0, 1)
       }));
       const closedMeals = res.closedMeals || [];
       const isClosed = this.data.mealType === 'all'
