@@ -41,19 +41,27 @@
     "list": [
       {
         "pagePath": "pages/index/index",
-        "text": "今日报菜"
+        "text": "今日报菜",
+        "iconPath": "images/tabbar/tab-report.png",
+        "selectedIconPath": "images/tabbar/tab-report-active.png"
       },
       {
         "pagePath": "pages/suggest/suggest",
-        "text": "提意见"
+        "text": "提意见",
+        "iconPath": "images/tabbar/tab-feedback.png",
+        "selectedIconPath": "images/tabbar/tab-feedback-active.png"
       },
       {
         "pagePath": "pages/dish-upload/dish-upload",
-        "text": "传菜品"
+        "text": "传菜品",
+        "iconPath": "images/tabbar/tab-upload.png",
+        "selectedIconPath": "images/tabbar/tab-upload-active.png"
       },
       {
         "pagePath": "pages/mine/mine",
-        "text": "我的"
+        "text": "我的",
+        "iconPath": "images/tabbar/tab-mine.png",
+        "selectedIconPath": "images/tabbar/tab-mine-active.png"
       }
     ]
   },
