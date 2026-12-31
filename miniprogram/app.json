@@ -20,7 +20,9 @@
   "preloadRule": {
     "pages/mine/mine": {
       "network": "all",
-      "packages": ["pagesCreator"]
+      "packages": [
+        "pagesCreator"
+      ]
     }
   },
   "window": {
@@ -37,13 +39,25 @@
     "backgroundColor": "#FFFFFF",
     "borderStyle": "black",
     "list": [
-      { "pagePath": "pages/index/index", "text": "今日报菜" },
-      { "pagePath": "pages/suggest/suggest", "text": "提意见" },
-      { "pagePath": "pages/dish-upload/dish-upload", "text": "传菜品" },
-      { "pagePath": "pages/mine/mine", "text": "我的" }
+      {
+        "pagePath": "pages/index/index",
+        "text": "今日报菜"
+      },
+      {
+        "pagePath": "pages/suggest/suggest",
+        "text": "提意见"
+      },
+      {
+        "pagePath": "pages/dish-upload/dish-upload",
+        "text": "传菜品"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的"
+      }
     ]
   },
-  "usingComponents": true,
+  "usingComponents": {},
   "sitemapLocation": "sitemap.json",
   "lazyCodeLoading": "requiredComponents",
   "style": "v2"
