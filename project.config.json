@@ -4,7 +4,7 @@
   "cloudfunctionRoot": "cloudfunctions/",
   "compileType": "miniprogram",
   "appid": "wx8263c77e6480f806",
-  "projectname": "family-menu-miniprogram",
+  "projectname": "family-menu-dev",
   "setting": {
     "urlCheck": true,
     "es6": true,
@@ -31,7 +31,10 @@
   },
   "packOptions": {
     "ignore": [
-      { "type": "folder", "value": "node_modules" }
+      {
+        "type": "folder",
+        "value": "node_modules"
+      }
     ]
   },
   "condition": {}
