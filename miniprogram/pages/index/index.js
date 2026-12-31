@@ -41,7 +41,9 @@ Page({
     windowClass: '',
     canSubmit: false,
     submitting: false,
-    myItems: []
+    myItems: [],
+    hasOrdered: false,
+    canCancel: false
   },
 
   async onShow() {
@@ -194,7 +196,8 @@ Page({
       canSubmit,
       myItems,
       selectedTotal,
-      hasOrdered: !!myOrder && myOrder.items.length > 0
+      hasOrdered: !!myOrder && myOrder.items.length > 0,
+      canCancel: canSubmit && !!myOrder && myOrder.items.length > 0
     });
   },
 
@@ -246,6 +249,7 @@ Page({
   },
 
   async onCancelOrder() {
+    if (!this.data.canCancel) return;
     const current = this.data.mealWindows[this.data.mealIndex];
     if (!current) return;
     wx.showModal({

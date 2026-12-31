@@ -56,7 +56,7 @@
         <view class="submit-bar">
           <view class="muted">已选 {{myItems.length}} 道 · 共 {{selectedTotal}} 份</view>
           <view class="submit-ops">
-            <text class="cancel-link" wx:if="{{hasOrdered}}" bindtap="onCancelOrder">撤销</text>
+            <text class="cancel-link" wx:if="{{canCancel}}" bindtap="onCancelOrder">撤销</text>
             <button class="btn-primary submit-btn" loading="{{submitting}}" disabled="{{!canSubmit}}"
                     bindtap="onSubmit">提交报菜</button>
           </view>
