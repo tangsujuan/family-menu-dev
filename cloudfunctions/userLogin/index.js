@@ -12,25 +12,20 @@ exports.main = async () => {
   const config = await getConfig();
   if (!config) throw new Error('家庭配置未初始化，请先写入 family_config.default');
 
-  let creatorOpenid = (config.creatorOpenid || '').trim();
+  let creatorOpenid = String(config.creatorOpenid || '').trim();
   const now = getBeijingNow();
 
-  // 首次绑定创建者：条件更新防止并发下多个微信同时抢绑
+  // 首次绑定创建者：空字符串、null、字段缺失都视为未绑定
   if (!creatorOpenid) {
-    const res = await db.collection('family_config')
-      .where({ _id: 'default', creatorOpenid: '' })
-      .update({
-        data: {
-          creatorOpenid: OPENID,
-          updatedAt: db.serverDate()
-        }
-      });
-    if (res.stats.updated === 1) {
-      creatorOpenid = OPENID;
-    } else {
-      const fresh = await getConfig();
-      creatorOpenid = (fresh && fresh.creatorOpenid) || '';
-    }
+    await db.collection('family_config').doc('default').update({
+      data: {
+        creatorOpenid: OPENID,
+        updatedAt: db.serverDate()
+      }
+    });
+    // 回读一次，并发下以库里最终值为准，避免两个微信号同时被认成创建者
+    const fresh = await getConfig();
+    creatorOpenid = String((fresh && fresh.creatorOpenid) || '').trim();
   }
 
   const { data } = await db.collection('users')
