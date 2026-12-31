@@ -9,14 +9,16 @@
   flex: 1;
   min-width: 0;
 }
-
 .avatar-btn {
+  width: 100rpx;
+  height: 100rpx;
   padding: 0;
   margin: 0;
   background: transparent;
   border-radius: 50%;
   line-height: normal;
   flex-shrink: 0;
+  overflow: hidden;
 }
 
 .avatar-btn::after {
@@ -24,8 +26,8 @@
 }
 
 .avatar {
-  width: 96rpx;
-  height: 96rpx;
+  width: 100rpx;
+  height: 100rpx;
   border-radius: 50%;
   background: #E8853B;
   color: #FFF6E8;

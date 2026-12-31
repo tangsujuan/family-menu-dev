@@ -244,8 +244,8 @@ view, text, image, button, input {
 }
 
 .avatar-img.lg {
-  width: 96rpx;
-  height: 96rpx;
+  width: 100rpx;
+  height: 100rpx;
 }
 
 .avatar-fallback {
