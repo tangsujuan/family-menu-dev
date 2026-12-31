@@ -161,7 +161,10 @@ Page({
     if (menu) {
       const start = Number(menu.orderWindowStart) || 0;
       const end = Number(menu.orderDeadline) || 0;
-      if (start && now < start) {
+      if (menu.status === 'closed') {
+        windowText = `本餐已截单${end ? ' · 截止 ' + hhmm(end) : ''}`;
+        windowClass = 'tag-red';
+      } else if (start && now < start) {
         windowText = `报菜将于 ${hhmm(start)} 开始`;
         windowClass = 'tag-gray';
       } else if (end && now > end) {

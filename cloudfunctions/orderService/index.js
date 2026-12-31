@@ -49,10 +49,11 @@ async function submit(event) {
   if (MEAL_TYPES.indexOf(mealType) < 0) throw new Error('餐次不正确');
 
   const { data: menus } = await db.collection('menus')
-    .where({ date, mealType, status: 'published' })
+    .where({ date, mealType })
     .limit(1).get();
   const menu = menus[0];
   if (!menu) throw new Error('该餐次尚未发布菜单');
+  if (menu.status === 'closed') throw new Error('本餐报菜已截单，无法修改');
 
   const nowMs = Date.now();
   const startMs = toMs(menu.orderWindowStart);
@@ -184,6 +185,11 @@ async function summary(event) {
     }
   }
 
+  const { data: menus } = await db.collection('menus')
+    .where({ date, status: 'closed' })
+    .limit(20).get();
+  const closedMeals = menus.map((m) => m.mealType);
+
   const dishes = Array.from(dishMap.values()).sort((a, b) => b.totalQuantity - a.totalQuantity);
   memberOrders.sort((a, b) => b.updatedAt - a.updatedAt);
   return {
@@ -191,6 +197,7 @@ async function summary(event) {
     mealType: mealType || 'all',
     dishes,
     memberOrders,
+    closedMeals,
     totalOrders: memberOrders.length,
     totalQuantity: dishes.reduce((s, d) => s + d.totalQuantity, 0)
   };

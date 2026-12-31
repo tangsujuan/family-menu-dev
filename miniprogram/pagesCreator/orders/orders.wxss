@@ -15,6 +15,23 @@
 
 .stat-row {
   margin-top: 20rpx;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.stat-text {
+  flex: 1;
+}
+
+.close-btn {
+  color: var(--color-primary);
+  font-size: 24rpx;
+  font-weight: 600;
+  padding: 8rpx 16rpx;
+  border: 1rpx solid var(--color-primary);
+  border-radius: 999rpx;
+  flex-shrink: 0;
 }
 
 .view-tabs {

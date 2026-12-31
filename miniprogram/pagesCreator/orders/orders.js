@@ -40,7 +40,9 @@ Page({
     totalOrders: 0,
     totalQuantity: 0,
     expandedId: '',
-    viewMode: 'dish'
+    viewMode: 'dish',
+    isClosed: false,
+    closing: false
   },
 
   onShow() {
@@ -82,17 +84,51 @@ Page({
         mealText: MEAL_LABELS[m.mealType] || m.mealType,
         timeText: hhmm(m.updatedAt)
       }));
+      const closedMeals = res.closedMeals || [];
+      const isClosed = this.data.mealType === 'all'
+        ? closedMeals.length > 0
+        : closedMeals.indexOf(this.data.mealType) >= 0;
       this.setData({
         dishes,
         memberOrders,
         totalOrders: res.totalOrders || 0,
         totalQuantity: res.totalQuantity || 0,
+        isClosed,
         loading: false
       });
     } catch (err) {
       this.setData({ loading: false });
       toastError(err);
     }
+  },
+
+  /** 创建者手动提前截单，用于立即测试或临时收单；平时靠 dailyClose 定时触发 */
+  onCloseNow() {
+    if (this.data.closing || this.data.mealType === 'all') return;
+    const mealName = MEAL_LABELS[this.data.mealType] || this.data.mealType;
+    wx.showModal({
+      title: '立即截单',
+      content: `提前关闭 ${this.data.date} ${mealName} 的报菜窗口？截单后家庭成员不能再修改报菜，汇总名单保留。`,
+      success: async (res) => {
+        if (!res.confirm) return;
+        this.setData({ closing: true });
+        try {
+          const out = await call('dailyClose', 'closeNow', {
+            date: this.data.date,
+            mealType: this.data.mealType
+          });
+          wx.showToast({
+            title: out.alreadyClosed ? '本餐已截单' : '已截单',
+            icon: 'success'
+          });
+          await this.loadSummary();
+        } catch (err) {
+          toastError(err);
+        } finally {
+          this.setData({ closing: false });
+        }
+      }
+    });
   },
 
   onToggleRecipe(e) {

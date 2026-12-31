@@ -128,7 +128,7 @@
 .submit-btn {
   width: 240rpx;
   height: 76rpx;
-  line-height: 76rpx;
+  line-height: 48rpx;
   font-size: 28rpx;
 }
 

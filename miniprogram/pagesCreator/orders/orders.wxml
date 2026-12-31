@@ -10,8 +10,10 @@
       <view class="tab {{item.active ? 'active' : ''}}" wx:for="{{mealFilters}}" wx:key="mealType"
             data-meal="{{item.mealType}}" bindtap="onMealTap">{{item.name}}</view>
     </view>
-    <view class="stat-row">
-      <text class="muted">已报菜 {{totalOrders}} 人次 · 共 {{totalQuantity}} 份 · {{dishes.length}} 道菜</text>
+    <view class="stat-row row">
+      <text class="muted stat-text">已报菜 {{totalOrders}} 人次 · 共 {{totalQuantity}} 份 · {{dishes.length}} 道菜</text>
+      <text wx:if="{{isClosed}}" class="tag tag-red">已截单</text>
+      <text wx:elif="{{mealType !== 'all'}}" class="close-btn" bindtap="onCloseNow">立即截单</text>
     </view>
   </view>
 
