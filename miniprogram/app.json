@@ -17,7 +17,8 @@
         "dish-edit/dish-edit",
         "menu-publish/menu-publish",
         "dish-review/dish-review",
-        "members/members"
+        "members/members",
+        "orders/orders"
       ],
       "independent": false
     }

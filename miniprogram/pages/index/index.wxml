@@ -11,17 +11,57 @@
 
   <block wx:else>
     <view class="card block">
-      <view class="section-title">四餐时间窗口</view>
-      <view class="window" wx:for="{{mealWindows}}" wx:key="mealType">
-        <text class="meal-name">{{item.name}}</text>
-        <text class="meal-time">{{item.start}} - {{item.end}}</text>
+      <view class="row">
+        <view class="section-title" style="margin-bottom:0;">报菜日期</view>
+        <picker mode="date" value="{{date}}" bindchange="onDateChange">
+          <view class="date-pick">{{date}} ▾</view>
+        </picker>
+      </view>
+      <view class="tabs meal-tabs">
+        <view class="tab {{item.active ? 'active' : ''}}" wx:for="{{tabs}}" wx:key="mealType"
+              data-index="{{index}}" bindtap="onTabTap">{{item.name}}</view>
+      </view>
+      <view class="row status-row">
+        <text class="muted">{{menu && menu.note ? menu.note : '选菜后在底部提交'}}</text>
+        <text class="tag {{windowClass}}">{{windowText}}</text>
       </view>
     </view>
 
     <view class="card block">
-      <view class="section-title">当前身份</view>
-      <view>{{user.nickname || '家庭成员'}} · {{user.role === 'creator' ? '创建者' : '使用者'}}</view>
-      <view class="muted" style="margin-top:12rpx;">Step 3 起在此展示当日菜单与报菜交互</view>
+      <view class="section-title">本餐菜单</view>
+      <view wx:if="{{!menu}}" class="empty">管理员尚未发布该餐次菜单</view>
+      <block wx:else>
+        <view wx:if="{{!dishes.length}}" class="empty">菜单中暂无在架菜品</view>
+        <view class="dish-row" wx:for="{{dishes}}" wx:key="_id">
+          <image class="thumb" src="{{item.imageFileID}}" mode="aspectFill"
+                 data-id="{{item._id}}" bindtap="onViewDish" />
+          <view class="info">
+            <view class="row">
+              <text class="name" data-id="{{item._id}}" bindtap="onViewDish">{{item.name}}</text>
+              <text class="tag tag-gray">{{item.category}}</text>
+            </view>
+            <view class="muted" style="margin-top:8rpx;">{{item.cookTime ? '约 ' + item.cookTime + ' 分钟' : '点击查看做法'}}</view>
+            <view class="qty-row">
+              <view class="stepper">
+                <text class="step-btn" data-index="{{index}}" data-delta="{{-1}}" bindtap="onQty">−</text>
+                <text class="step-num">{{item.quantity}}</text>
+                <text class="step-btn" data-index="{{index}}" data-delta="{{1}}" bindtap="onQty">+</text>
+              </view>
+              <input wx:if="{{item.quantity > 0}}" class="remark-input" placeholder="备注（可选）"
+                     value="{{item.remark}}" data-index="{{index}}" bindinput="onRemarkInput" maxlength="50" />
+            </view>
+          </view>
+        </view>
+
+        <view class="submit-bar">
+          <view class="muted">已选 {{myItems.length}} 道 · 共 {{selectedTotal}} 份</view>
+          <view class="submit-ops">
+            <text class="cancel-link" wx:if="{{hasOrdered}}" bindtap="onCancelOrder">撤销</text>
+            <button class="btn-primary submit-btn" loading="{{submitting}}" disabled="{{!canSubmit}}"
+                    bindtap="onSubmit">提交报菜</button>
+          </view>
+        </view>
+      </block>
     </view>
   </block>
 </view>

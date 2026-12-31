@@ -40,7 +40,7 @@ Page({
   },
 
   goOrders() {
-    wx.showToast({ title: '下一步接入：已点菜肴汇总', icon: 'none' });
+    wx.navigateTo({ url: '/pagesCreator/orders/orders' });
   },
 
   goFeedback() {

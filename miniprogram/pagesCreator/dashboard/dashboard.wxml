@@ -22,11 +22,11 @@
     </view>
     <view class="grid-item card" bindtap="goMembers">
       <view class="grid-title">成员管理</view>
-      <view class="muted">邀请码与成员移除</view>
+      <view class="muted">微信分享邀请与成员移除</view>
     </view>
     <view class="grid-item card" bindtap="goOrders">
       <view class="grid-title">已点菜肴</view>
-      <view class="muted">汇总与做法（下一步）</view>
+      <view class="muted">按菜品汇总与做法</view>
     </view>
     <view class="grid-item card" bindtap="goFeedback">
       <view class="grid-title">意见与建议</view>
