@@ -22,6 +22,19 @@ async function updateProfile(OPENID, event) {
 
   const res = await db.collection('users').where({ openid: OPENID }).update({ data: patch });
   if (!res.stats || !res.stats.updated) throw new Error('用户记录不存在，请重新进入小程序');
+
+  // 覆盖该用户历史报菜/意见/建议中的旧昵称与头像快照，不再残留「家庭成员」
+  const snapshot = {};
+  if (nickname) snapshot.nickname = nickname;
+  if (avatarUrl) snapshot.avatarUrl = avatarUrl;
+  for (const col of ['orders', 'dish_feedback', 'dish_suggestions']) {
+    try {
+      await db.collection(col).where({ openid: OPENID }).update({ data: snapshot });
+    } catch (e) {
+      console.error('[updateProfile] 回写快照失败', col, e);
+    }
+  }
+
   const { data } = await db.collection('users').where({ openid: OPENID }).limit(1).get();
   return {
     nickname: (data[0] && data[0].nickname) || '',
