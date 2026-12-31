@@ -10,19 +10,32 @@
   min-width: 0;
 }
 .avatar-btn {
-  width: 100rpx;
-  height: 100rpx;
-  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100rpx !important;
+  height: 100rpx !important;
+  min-width: 100rpx;
+  max-width: 100rpx;
+  padding: 0 !important;
   margin: 0;
   background: transparent;
+  border: none;
   border-radius: 50%;
-  line-height: normal;
-  flex-shrink: 0;
+  line-height: 1;
+  flex: 0 0 100rpx;
   overflow: hidden;
 }
 
 .avatar-btn::after {
   border: none;
+  display: none;
+}
+
+.avatar-btn .avatar-img {
+  display: block;
+  width: 100rpx;
+  height: 100rpx;
 }
 
 .avatar {

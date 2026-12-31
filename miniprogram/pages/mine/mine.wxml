@@ -1,6 +1,6 @@
 <view class="page-wrap">
   <view class="card profile">
-    <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+    <button class="avatar-btn" style="width:100rpx;height:100rpx;padding:0;margin:0;" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
       <image wx:if="{{user && user.avatarUrl}}" class="avatar-img lg" src="{{user.avatarUrl}}" mode="aspectFill" />
       <view wx:else class="avatar">{{user && user.role === 'creator' ? '王' : '家'}}</view>
     </button>
