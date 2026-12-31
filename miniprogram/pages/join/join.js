@@ -4,7 +4,15 @@ const { call, toastError } = require('../../utils/cloud.js');
 Page({
   data: {
     inviteCode: '',
+    fromShare: false,
     submitting: false
+  },
+
+  onLoad(options) {
+    const invite = options && options.invite ? decodeURIComponent(options.invite).trim().toUpperCase() : '';
+    if (invite) {
+      this.setData({ inviteCode: invite, fromShare: true });
+    }
   },
 
   onInput(e) {
@@ -14,7 +22,7 @@ Page({
   async onSubmit() {
     const code = this.data.inviteCode;
     if (!code) {
-      wx.showToast({ title: '请输入家庭邀请码', icon: 'none' });
+      wx.showToast({ title: '请向管理员获取邀请链接', icon: 'none' });
       return;
     }
     this.setData({ submitting: true });

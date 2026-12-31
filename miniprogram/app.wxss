@@ -56,7 +56,7 @@ view, text, image, button, input {
   border-radius: 999rpx;
   font-size: 30rpx;
   font-weight: 600;
-  line-height: 88rpx;
+  line-height: 58rpx;
   height: 88rpx;
   margin: 0;
 }

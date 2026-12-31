@@ -1,8 +1,10 @@
 <view class="page-wrap">
   <view class="card">
-    <view class="section-title">输入家庭邀请码</view>
-    <view class="muted" style="margin-bottom:28rpx;">邀请码由家庭创建者提供，仅用于家庭内部成员授权。</view>
-    <input class="code-input" placeholder="6～8 位邀请码" value="{{inviteCode}}" bindinput="onInput" maxlength="12" />
-    <button class="btn-primary submit" loading="{{submitting}}" bindtap="onSubmit">加入家庭</button>
+    <view class="section-title">{{fromShare ? '管理员邀请你加入' : '加入家庭'}}</view>
+    <view class="muted" style="margin-bottom:28rpx;">
+      {{fromShare ? '已收到管理员的微信分享邀请，点击下方按钮即可加入家庭，无需输入邀请码。' : '请向家庭管理员获取微信分享邀请，仅用于家庭内部成员授权。'}}
+    </view>
+    <input wx:if="{{!fromShare}}" class="code-input" placeholder="6～8 位邀请码" value="{{inviteCode}}" bindinput="onInput" maxlength="12" />
+    <button class="btn-primary submit" loading="{{submitting}}" bindtap="onSubmit">{{fromShare ? '确认加入家庭' : '加入家庭'}}</button>
   </view>
 </view>

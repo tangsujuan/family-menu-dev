@@ -41,10 +41,23 @@ Page({
     }
   },
 
-  onResetCode() {
+  /**
+   * 管理员点击「微信分享邀请家人」后，微信弹出好友选择列表
+   * 分享卡片携带邀请令牌，家人点开直接进入加入页，无需手动输码
+   */
+  onShareAppMessage() {
+    const app = getApp();
+    const familyName = (app.globalData.user && app.globalData.user.familyName) || '田螺老王子的饭桌';
+    return {
+      title: `${familyName} · 邀请你一起报菜`,
+      path: `/pages/join/join?invite=${encodeURIComponent(this.data.inviteCode || '')}`
+    };
+  },
+
+  onResetInvite() {
     wx.showModal({
-      title: '重置邀请码',
-      content: '重置后旧邀请码立即失效，需要把新码重新发给家人。',
+      title: '重置邀请链接',
+      content: '重置后已发出的分享卡片立即失效，需要重新分享给家人。',
       success: async (res) => {
         if (!res.confirm) return;
         try {
@@ -62,7 +75,7 @@ Page({
     const { openid, name } = e.currentTarget.dataset;
     wx.showModal({
       title: '移除成员',
-      content: `移除后「${name}」将无法继续家庭报菜，之后可凭邀请码重新加入。`,
+      content: `移除后「${name}」将无法继续家庭报菜，之后需由管理员重新分享邀请。`,
       confirmColor: '#D9534F',
       success: async (res) => {
         if (!res.confirm) return;

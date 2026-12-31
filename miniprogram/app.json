@@ -51,16 +51,16 @@
         "selectedIconPath": "images/tabbar/tab-report-active.png"
       },
       {
-        "pagePath": "pages/suggest/suggest",
-        "text": "提意见",
-        "iconPath": "images/tabbar/tab-feedback.png",
-        "selectedIconPath": "images/tabbar/tab-feedback-active.png"
-      },
-      {
         "pagePath": "pages/dish-upload/dish-upload",
         "text": "传菜品",
         "iconPath": "images/tabbar/tab-upload.png",
         "selectedIconPath": "images/tabbar/tab-upload-active.png"
+      },
+      {
+        "pagePath": "pages/suggest/suggest",
+        "text": "提意见",
+        "iconPath": "images/tabbar/tab-feedback.png",
+        "selectedIconPath": "images/tabbar/tab-feedback-active.png"
       },
       {
         "pagePath": "pages/mine/mine",
