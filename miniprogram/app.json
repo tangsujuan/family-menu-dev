@@ -12,7 +12,12 @@
       "name": "pagesCreator",
       "root": "pagesCreator",
       "pages": [
-        "dashboard/dashboard"
+        "dashboard/dashboard",
+        "dish-list/dish-list",
+        "dish-edit/dish-edit",
+        "menu-publish/menu-publish",
+        "dish-review/dish-review",
+        "members/members"
       ],
       "independent": false
     }

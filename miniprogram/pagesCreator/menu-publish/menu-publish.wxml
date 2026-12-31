@@ -1,0 +1,45 @@
+<view class="page-wrap">
+  <view class="card">
+    <view class="tabs">
+      <view class="tab {{mealType === item.mealType ? 'active' : ''}}" wx:for="{{mealTypes}}" wx:key="mealType" data-value="{{item.mealType}}" bindtap="onMeal">{{item.name}}</view>
+    </view>
+    <view class="muted" style="margin-bottom:20rpx;">时间窗口 {{win.start}} - {{win.end}}（北京时间）</view>
+
+    <view class="field">
+      <view class="field-label">日期</view>
+      <picker mode="date" value="{{date}}" bindchange="onDate">
+        <view class="field-input">{{date}}</view>
+      </picker>
+    </view>
+
+    <view class="muted tip" wx:if="{{existing}}">该餐次已发布菜单（{{existing.dishIds.length}} 道菜），重新发布将覆盖原菜单。</view>
+    <view class="muted tip" wx:if="{{existing && existing.status === 'closed'}}">该菜单当前为已关闭状态，重新发布会恢复为可报菜。</view>
+
+    <view class="field">
+      <view class="field-label">可选菜品（在架 {{dishes.length}} 道，已选 {{selectedCount}} 道）</view>
+      <view class="empty" wx:if="{{!dishes.length}}">菜品库暂无在架菜品，请先到「菜品库」新建或上架</view>
+      <view class="dish-check" wx:for="{{dishes}}" wx:key="_id" data-index="{{index}}" bindtap="onToggleDish">
+        <view class="check-box {{item.checked ? 'checked' : ''}}">{{item.checked ? '✓' : ''}}</view>
+        <image class="dish-thumb" src="{{item.imageFileID}}" mode="aspectFill" />
+        <view class="dish-info">
+          <view class="dish-name">{{item.name}}</view>
+          <view class="muted">{{item.category}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="field-label">报菜截止时间（默认窗口结束 {{win.end}}，可单日微调）</view>
+      <picker mode="time" value="{{deadline}}" bindchange="onDeadline">
+        <view class="field-input">{{deadline}}</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <view class="field-label">当日备注（可选）</view>
+      <input class="field-input" placeholder="如：今晚有客人" value="{{note}}" maxlength="100" bindinput="onNote" />
+    </view>
+
+    <button class="btn-primary" loading="{{saving}}" bindtap="onPublish">{{existing ? '更新菜单' : '发布菜单'}}</button>
+  </view>
+</view>

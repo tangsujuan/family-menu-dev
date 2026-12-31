@@ -1,1 +1,62 @@
 /* pagesCreator/dashboard/dashboard.wxss */
+.hero {
+  background: linear-gradient(135deg, #E8853B 0%, #F0A15F 100%);
+  color: #FFF6E8;
+  border: none;
+  margin-bottom: 24rpx;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 22rpx;
+  background: rgba(255, 246, 232, 0.22);
+  padding: 6rpx 20rpx;
+  border-radius: 999rpx;
+  margin-bottom: 16rpx;
+}
+
+.family {
+  font-size: 40rpx;
+  font-weight: 700;
+  margin-bottom: 8rpx;
+}
+
+.hero-sub {
+  color: #FFF0DC;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.grid-item {
+  width: 48.5%;
+  margin-bottom: 20rpx;
+  padding: 28rpx 24rpx;
+}
+
+.grid-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #4A2E1B;
+  margin-bottom: 10rpx;
+  display: flex;
+  align-items: center;
+}
+
+.badge {
+  display: inline-block;
+  min-width: 36rpx;
+  height: 36rpx;
+  line-height: 36rpx;
+  text-align: center;
+  background: #D9534F;
+  color: #FFFFFF;
+  font-size: 22rpx;
+  font-weight: 600;
+  border-radius: 999rpx;
+  margin-left: 12rpx;
+  padding: 0 10rpx;
+}

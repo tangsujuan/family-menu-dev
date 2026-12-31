@@ -1,0 +1,50 @@
+/**
+ * 图片选择与云存储上传
+ * 云存储路径约定：images/dishes/{时间戳}_{随机串}.{ext}
+ * 云存储权限「所有用户可读，仅创建者可写」，上传后返回 fileID 直接落库
+ */
+function chooseOneImage() {
+  return new Promise((resolve, reject) => {
+    wx.chooseMedia({
+      count: 1,
+      mediaType: ['image'],
+      sizeType: ['compressed'],
+      sourceType: ['album', 'camera'],
+      success(res) {
+        const file = res.tempFiles && res.tempFiles[0];
+        if (!file || !file.tempFilePath) return reject(new Error('未选择图片'));
+        resolve(file.tempFilePath);
+      },
+      fail(err) {
+        if (err && /cancel/.test(err.errMsg || '')) return reject(new Error('__cancel__'));
+        reject(new Error('选择图片失败'));
+      }
+    });
+  });
+}
+
+async function uploadDishImage(filePath) {
+  const m = /\.[a-zA-Z0-9]+$/.exec(filePath);
+  const ext = m ? m[0].toLowerCase() : '.jpg';
+  const cloudPath = `images/dishes/${Date.now()}_${Math.random().toString(36).slice(2, 8)}${ext}`;
+  try {
+    const res = await wx.cloud.uploadFile({ cloudPath, filePath });
+    return res.fileID;
+  } catch (e) {
+    throw new Error('图片上传失败，请检查云存储是否已开通');
+  }
+}
+
+/** 选择并上传一张菜品图，返回 fileID；用户取消时返回空字符串 */
+async function pickAndUploadDishImage() {
+  try {
+    const temp = await chooseOneImage();
+    const fileID = await uploadDishImage(temp);
+    return fileID;
+  } catch (err) {
+    if (err.message === '__cancel__') return '';
+    throw err;
+  }
+}
+
+module.exports = { chooseOneImage, uploadDishImage, pickAndUploadDishImage };

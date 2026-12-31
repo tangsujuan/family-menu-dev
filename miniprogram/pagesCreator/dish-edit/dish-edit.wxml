@@ -1,0 +1,52 @@
+<view class="page-wrap">
+  <view class="card">
+    <view class="field">
+      <view class="field-label">菜品图片（必填）</view>
+      <view class="img-picker" bindtap="onPickImage">
+        <image wx:if="{{form.imageFileID}}" src="{{form.imageFileID}}" mode="aspectFill" class="img-preview" />
+        <view wx:else class="img-empty">＋ 上传菜品图片</view>
+      </view>
+      <view class="muted" wx:if="{{uploading}}">图片上传中…</view>
+    </view>
+
+    <view class="field">
+      <view class="field-label">菜名</view>
+      <input class="field-input" placeholder="如：番茄炒蛋" value="{{form.name}}" data-key="name" bindinput="onInput" maxlength="30" />
+    </view>
+
+    <view class="field">
+      <view class="field-label">分类</view>
+      <picker range="{{categories}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+        <view class="field-input">{{categories[categoryIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <view class="field-label">主料 / 调料（用、或逗号分隔，可选）</view>
+      <input class="field-input" placeholder="番茄、鸡蛋、盐" value="{{form.ingredientsText}}" data-key="ingredientsText" bindinput="onInput" />
+    </view>
+
+    <view class="row gap">
+      <view class="field half">
+        <view class="field-label">预计耗时（分钟）</view>
+        <input class="field-input" type="number" placeholder="15" value="{{form.cookTime}}" data-key="cookTime" bindinput="onInput" />
+      </view>
+      <view class="field half">
+        <view class="field-label">标签（可选）</view>
+        <input class="field-input" placeholder="清淡、快手" value="{{form.tagsText}}" data-key="tagsText" bindinput="onInput" />
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="field-label">分步做法（每步一条，至少 1 步）</view>
+      <view class="step-row" wx:for="{{form.steps}}" wx:key="index">
+        <text class="step-no">{{index + 1}}</text>
+        <input class="field-input step-input" placeholder="这一小步做什么" value="{{item}}" data-index="{{index}}" bindinput="onStepInput" />
+        <text class="step-del" wx:if="{{form.steps.length > 1}}" data-index="{{index}}" bindtap="onRemoveStep">✕</text>
+      </view>
+      <view class="add-step" bindtap="onAddStep">＋ 添加一步</view>
+    </view>
+
+    <button class="btn-primary" loading="{{saving}}" bindtap="onSave">{{dishId ? '保存修改' : '创建菜品'}}</button>
+  </view>
+</view>

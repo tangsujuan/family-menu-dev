@@ -1,0 +1,13 @@
+/* pagesCreator/dish-list/dish-list.wxss */
+.page-wrap {
+  padding-bottom: 160rpx;
+}
+
+.list-card {
+  margin-bottom: 20rpx;
+  padding: 20rpx 24rpx;
+}
+
+.list-card .item {
+  align-items: flex-start;
+}

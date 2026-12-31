@@ -1,6 +1,36 @@
 <view class="page-wrap">
-  <view class="card">
-    <view class="section-title">{{familyName}} · 创建者工作台</view>
-    <view class="muted">身份校验已通过。Step 3 起在此接入菜品库、菜单发布、投稿审核、已点菜肴、意见处理与成员管理。</view>
+  <view class="hero card">
+    <view class="eyebrow">创建者工作台</view>
+    <view class="family">{{familyName}}</view>
+    <view class="muted hero-sub">在架菜品 {{stats.activeDishes}} 道 · 待审核投稿 {{stats.pendingDishes}} 道</view>
+  </view>
+
+  <view class="grid">
+    <view class="grid-item card" bindtap="goDishList">
+      <view class="grid-title">菜品库</view>
+      <view class="muted">新建、编辑、上下架</view>
+    </view>
+    <view class="grid-item card" bindtap="goMenuPublish">
+      <view class="grid-title">发布菜单</view>
+      <view class="muted">安排四餐可选菜品</view>
+    </view>
+    <view class="grid-item card" bindtap="goReview">
+      <view class="grid-title">
+        投稿审核<text class="badge" wx:if="{{stats.pendingDishes > 0}}">{{stats.pendingDishes}}</text>
+      </view>
+      <view class="muted">成员上传的菜品审核</view>
+    </view>
+    <view class="grid-item card" bindtap="goMembers">
+      <view class="grid-title">成员管理</view>
+      <view class="muted">邀请码与成员移除</view>
+    </view>
+    <view class="grid-item card" bindtap="goOrders">
+      <view class="grid-title">已点菜肴</view>
+      <view class="muted">汇总与做法（下一步）</view>
+    </view>
+    <view class="grid-item card" bindtap="goFeedback">
+      <view class="grid-title">意见与建议</view>
+      <view class="muted">处理反馈（下一步）</view>
+    </view>
   </view>
 </view>

@@ -1,0 +1,25 @@
+<view class="page-wrap">
+  <view class="card invite-card">
+    <view class="section-title">家庭邀请码</view>
+    <view class="invite-code">{{inviteCode}}</view>
+    <view class="muted">只发给家庭成员。家人打开小程序后输入此码即可加入；重置后旧码立即失效。</view>
+    <button class="btn-ghost reset-btn" bindtap="onResetCode">重置邀请码</button>
+  </view>
+
+  <view class="card">
+    <view class="section-title">家庭成员（{{list.length}}）</view>
+    <view wx:if="{{!list.length}}" class="empty">暂无成员</view>
+    <view class="item" wx:for="{{list}}" wx:key="_id">
+      <view class="avatar {{item.role === 'creator' ? 'creator' : ''}}">{{item.role === 'creator' ? '王' : '家'}}</view>
+      <view class="info">
+        <view class="row">
+          <text class="name">{{item.nickname}}</text>
+          <text class="tag {{item.role === 'creator' ? '' : 'tag-gray'}}">{{item.roleText}}</text>
+        </view>
+        <view class="muted">加入于 {{item.createdAtText}}</view>
+      </view>
+      <text class="remove" wx:if="{{item.openid !== currentOpenid}}" data-openid="{{item.openid}}" data-name="{{item.nickname}}" bindtap="onRemove">移除</text>
+      <text class="muted self" wx:else>本人</text>
+    </view>
+  </view>
+</view>

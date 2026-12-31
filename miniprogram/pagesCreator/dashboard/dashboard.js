@@ -1,8 +1,11 @@
 const app = getApp();
-const { toastError } = require('../../utils/cloud.js');
+const { call, toastError } = require('../../utils/cloud.js');
 
 Page({
-  data: { user: null, familyName: '' },
+  data: {
+    familyName: '',
+    stats: { activeDishes: 0, pendingDishes: 0 }
+  },
 
   async onShow() {
     try {
@@ -12,9 +15,35 @@ Page({
         setTimeout(() => wx.navigateBack(), 800);
         return;
       }
-      this.setData({ user, familyName: user.familyName });
+      this.setData({ familyName: user.familyName || '田螺老王子的饭桌' });
+      const stats = await call('dishService', 'stats');
+      this.setData({ stats: stats || { activeDishes: 0, pendingDishes: 0 } });
     } catch (err) {
       toastError(err);
     }
+  },
+
+  goDishList() {
+    wx.navigateTo({ url: '/pagesCreator/dish-list/dish-list' });
+  },
+
+  goMenuPublish() {
+    wx.navigateTo({ url: '/pagesCreator/menu-publish/menu-publish' });
+  },
+
+  goReview() {
+    wx.navigateTo({ url: '/pagesCreator/dish-review/dish-review' });
+  },
+
+  goMembers() {
+    wx.navigateTo({ url: '/pagesCreator/members/members' });
+  },
+
+  goOrders() {
+    wx.showToast({ title: '下一步接入：已点菜肴汇总', icon: 'none' });
+  },
+
+  goFeedback() {
+    wx.showToast({ title: '下一步接入：意见与新菜建议', icon: 'none' });
   }
 });

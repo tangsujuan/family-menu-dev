@@ -1,0 +1,56 @@
+/* pagesCreator/dish-review/dish-review.wxss */
+.review-card {
+  margin-bottom: 20rpx;
+}
+
+.review-card .item {
+  border-bottom: none;
+  padding-top: 0;
+}
+
+.steps {
+  background: #FBF6EF;
+  border-radius: 16rpx;
+  padding: 18rpx 20rpx;
+  margin-top: 8rpx;
+}
+
+.step {
+  display: flex;
+  margin-bottom: 14rpx;
+}
+
+.step:last-child {
+  margin-bottom: 0;
+}
+
+.step-no {
+  width: 40rpx;
+  height: 40rpx;
+  line-height: 40rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-size: 22rpx;
+  margin-right: 14rpx;
+  flex-shrink: 0;
+}
+
+.step-text {
+  flex: 1;
+  font-size: 26rpx;
+  line-height: 1.6;
+}
+
+.review-ops {
+  margin-top: 20rpx;
+  gap: 20rpx;
+}
+
+.op-btn {
+  flex: 1;
+  line-height: 76rpx;
+  height: 76rpx;
+  font-size: 28rpx;
+}

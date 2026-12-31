@@ -1,1 +1,64 @@
-<view class="page-wrap"><view class="card"><view class="section-title">上传菜品与分步做法</view><view class="muted">Step 3 接入</view></view></view>
+<view class="page-wrap">
+  <view class="card">
+    <view class="section-title">上传新菜品</view>
+    <view class="muted" style="margin-bottom:20rpx;">上传图片与分步做法，提交后由创建者审核上架；也可先只提菜名，在「提意见」里给建议。</view>
+
+    <view class="field">
+      <view class="field-label">菜品图片（必填）</view>
+      <view class="img-picker" bindtap="onPickImage">
+        <image wx:if="{{form.imageFileID}}" src="{{form.imageFileID}}" mode="aspectFill" class="img-preview" />
+        <view wx:else class="img-empty">＋ 上传菜品图片</view>
+      </view>
+      <view class="muted" wx:if="{{uploading}}">图片上传中…</view>
+    </view>
+
+    <view class="field">
+      <view class="field-label">菜名</view>
+      <input class="field-input" placeholder="如：红烧排骨" value="{{form.name}}" data-key="name" bindinput="onInput" maxlength="30" />
+    </view>
+
+    <view class="field">
+      <view class="field-label">分类</view>
+      <picker range="{{categories}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+        <view class="field-input">{{categories[categoryIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <view class="field-label">主料 / 调料（用、或逗号分隔，可选）</view>
+      <input class="field-input" placeholder="排骨、姜、冰糖" value="{{form.ingredientsText}}" data-key="ingredientsText" bindinput="onInput" />
+    </view>
+
+    <view class="field">
+      <view class="field-label">预计耗时（分钟，可选）</view>
+      <input class="field-input" type="number" placeholder="30" value="{{form.cookTime}}" data-key="cookTime" bindinput="onInput" />
+    </view>
+
+    <view class="field">
+      <view class="field-label">分步做法（每步一条，至少 1 步）</view>
+      <view class="step-row" wx:for="{{form.steps}}" wx:key="index">
+        <text class="step-no">{{index + 1}}</text>
+        <input class="field-input step-input" placeholder="这一小步做什么" value="{{item}}" data-index="{{index}}" bindinput="onStepInput" />
+        <text class="step-del" wx:if="{{form.steps.length > 1}}" data-index="{{index}}" bindtap="onRemoveStep">✕</text>
+      </view>
+      <view class="add-step" bindtap="onAddStep">＋ 添加一步</view>
+    </view>
+
+    <button class="btn-primary" loading="{{saving}}" bindtap="onSubmit">提交审核</button>
+  </view>
+
+  <view class="card" style="margin-top:24rpx;" wx:if="{{mine.length}}">
+    <view class="section-title">我的投稿</view>
+    <view class="item" wx:for="{{mine}}" wx:key="_id">
+      <image class="thumb" src="{{item.imageFileID}}" mode="aspectFill" data-id="{{item._id}}" bindtap="onViewDish" />
+      <view class="info">
+        <view class="row">
+          <text class="name">{{item.name}}</text>
+          <text class="tag {{item.statusClass}}">{{item.statusText}}</text>
+        </view>
+        <view class="muted" style="margin-top:6rpx;">{{item.category}}</view>
+        <view class="muted" wx:if="{{item.reviewNote}}">原因：{{item.reviewNote}}</view>
+      </view>
+    </view>
+  </view>
+</view>

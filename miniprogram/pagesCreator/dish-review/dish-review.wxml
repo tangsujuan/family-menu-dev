@@ -1,0 +1,24 @@
+<view class="page-wrap">
+  <view wx:if="{{!list.length && !loading}}" class="empty">暂无待审核的成员投稿</view>
+
+  <view class="card review-card" wx:for="{{list}}" wx:key="_id">
+    <view class="item">
+      <image class="thumb" src="{{item.imageFileID}}" mode="aspectFill" />
+      <view class="info">
+        <view class="name">{{item.name}}</view>
+        <view class="muted" style="margin-top:6rpx;">{{item.category}}<block wx:if="{{item.cookTime}}"> · {{item.cookTime}} 分钟</block></view>
+        <view class="muted" wx:if="{{item.ingredients.length}}">主料：{{item.ingredientsText}}</view>
+      </view>
+    </view>
+    <view class="steps">
+      <view class="step" wx:for="{{item.steps}}" wx:for-item="step" wx:for-index="si" wx:key="si">
+        <text class="step-no">{{si + 1}}</text>
+        <text class="step-text">{{step}}</text>
+      </view>
+    </view>
+    <view class="ops review-ops">
+      <button class="btn-ghost op-btn" data-id="{{item._id}}" bindtap="onReject">驳回</button>
+      <button class="btn-primary op-btn" data-id="{{item._id}}" bindtap="onApprove">通过并上架</button>
+    </view>
+  </view>
+</view>
