@@ -31,7 +31,9 @@ async function uploadDishImage(filePath) {
     const res = await wx.cloud.uploadFile({ cloudPath, filePath });
     return res.fileID;
   } catch (e) {
-    throw new Error('图片上传失败，请检查云存储是否已开通');
+    const reason = (e && (e.errMsg || e.message)) || String(e || '未知错误');
+    console.error('[uploadDishImage] 云存储上传失败', { cloudPath, filePath, error: e });
+    throw new Error('图片上传失败：' + reason.replace(/^cloud\.uploadFile:fail\s*/, '').slice(0, 80));
   }
 }
 
