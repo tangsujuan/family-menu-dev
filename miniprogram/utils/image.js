@@ -1,8 +1,9 @@
 /**
  * 图片选择与云存储上传
- * 云存储路径约定：images/dishes/{时间戳}_{随机串}.{ext}
- * 云存储权限「所有用户可读，仅创建者可写」，上传后返回 fileID 直接落库
+ * PG 模式云存储路径约定：{storageBucket}/images/dishes/{时间戳}_{随机串}.{ext}
+ * 第一段必须是控制台已创建的存储桶名，上传后返回 fileID 直接落库
  */
+const { storageBucket } = require('../config/env.js');
 function chooseOneImage() {
   return new Promise((resolve, reject) => {
     wx.chooseMedia({
@@ -26,7 +27,7 @@ function chooseOneImage() {
 async function uploadDishImage(filePath) {
   const m = /\.[a-zA-Z0-9]+$/.exec(filePath);
   const ext = m ? m[0].toLowerCase() : '.jpg';
-  const cloudPath = `images/dishes/${Date.now()}_${Math.random().toString(36).slice(2, 8)}${ext}`;
+  const cloudPath = `${storageBucket}/images/dishes/${Date.now()}_${Math.random().toString(36).slice(2, 8)}${ext}`;
   try {
     const res = await wx.cloud.uploadFile({ cloudPath, filePath });
     return res.fileID;

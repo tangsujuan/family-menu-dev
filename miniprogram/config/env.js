@@ -7,6 +7,8 @@
  */
 module.exports = {
   env: '',
+  // PG 模式云存储：cloudPath 第一段必须是已存在的存储桶名（见云开发控制台 → 存储 → 存储桶管理）
+  storageBucket: 'family-menu-dev',
   appName: '三菜一汤',
   familyTitle: '田螺老王子的饭桌'
 };
