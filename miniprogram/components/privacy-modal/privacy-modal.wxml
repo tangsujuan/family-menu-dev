@@ -1,0 +1,13 @@
+<view class="mask" wx:if="{{show}}">
+  <view class="modal">
+    <view class="title">{{title}}</view>
+    <view class="body">
+      本小程序仅供家庭成员内部报菜与菜谱协作。为识别家庭成员身份，我们会获取你的微信 OPENID；菜品图片、报菜与意见内容由你主动提交并仅用于家庭内部展示。我们不采集手机号、位置等敏感信息，不涉及支付与对外经营。详见
+      <text class="link" bindtap="onOpenGuide">《用户隐私保护指引》</text>。
+    </view>
+    <view class="actions">
+      <button class="btn-ghost" bindtap="onDisagree">暂不使用</button>
+      <button class="btn-primary" bindtap="onAgree">同意并继续</button>
+    </view>
+  </view>
+</view>

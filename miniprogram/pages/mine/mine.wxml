@@ -1,0 +1,28 @@
+<view class="page-wrap">
+  <view class="card profile">
+    <view class="avatar">{{user && user.role === 'creator' ? '王' : '家'}}</view>
+    <view>
+      <view class="name">{{user && user.nickname ? user.nickname : '家庭成员'}}</view>
+      <view class="muted">{{user && user.role === 'creator' ? '创建者' : '使用者'}} · {{familyName}}</view>
+    </view>
+  </view>
+
+  <view class="card block" wx:if="{{user && user.role === 'creator'}}">
+    <view class="section-title">创建者工作台</view>
+    <view class="menu-item" bindtap="goCreator">
+      <text>管理菜品、菜单、投稿与成员</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view class="card block" wx:if="{{user && user.status !== 'active'}}">
+    <view class="menu-item" bindtap="goJoin">
+      <text>使用邀请码加入家庭</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view class="card block">
+    <view class="muted">家庭内部报菜与菜谱协作工具，不涉及经营与支付。</view>
+  </view>
+</view>

@@ -1,16 +1,50 @@
 {
   "pages": [
     "pages/index/index",
-    "pages/example/index"
+    "pages/suggest/suggest",
+    "pages/dish-upload/dish-upload",
+    "pages/mine/mine",
+    "pages/dish-detail/dish-detail",
+    "pages/join/join"
   ],
-  "window": {
-    "backgroundColor": "#F6F6F6",
-    "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "#F6F6F6",
-    "navigationBarTitleText": "云开发 QuickStart",
-    "navigationBarTextStyle": "black"
+  "subpackages": [
+    {
+      "name": "pagesCreator",
+      "root": "pagesCreator",
+      "pages": [
+        "dashboard/dashboard"
+      ],
+      "independent": false
+    }
+  ],
+  "preloadRule": {
+    "pages/mine/mine": {
+      "network": "all",
+      "packages": ["pagesCreator"]
+    }
   },
+  "window": {
+    "navigationBarBackgroundColor": "#E8853B",
+    "navigationBarTitleText": "三菜一汤",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FFF6E8",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#9A8370",
+    "selectedColor": "#E8853B",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "今日报菜" },
+      { "pagePath": "pages/suggest/suggest", "text": "提意见" },
+      { "pagePath": "pages/dish-upload/dish-upload", "text": "传菜品" },
+      { "pagePath": "pages/mine/mine", "text": "我的" }
+    ]
+  },
+  "usingComponents": true,
   "sitemapLocation": "sitemap.json",
-  "style": "v2",
-  "lazyCodeLoading": "requiredComponents"
+  "lazyCodeLoading": "requiredComponents",
+  "style": "v2"
 }

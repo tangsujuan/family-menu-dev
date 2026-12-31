@@ -1,0 +1,8 @@
+<view class="page-wrap">
+  <view class="card">
+    <view class="section-title">输入家庭邀请码</view>
+    <view class="muted" style="margin-bottom:28rpx;">邀请码由家庭创建者提供，仅用于家庭内部成员授权。</view>
+    <input class="code-input" placeholder="6～8 位邀请码" value="{{inviteCode}}" bindinput="onInput" maxlength="12" />
+    <button class="btn-primary submit" loading="{{submitting}}" bindtap="onSubmit">加入家庭</button>
+  </view>
+</view>

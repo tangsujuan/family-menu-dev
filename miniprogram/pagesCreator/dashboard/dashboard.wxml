@@ -1,0 +1,6 @@
+<view class="page-wrap">
+  <view class="card">
+    <view class="section-title">{{familyName}} · 创建者工作台</view>
+    <view class="muted">身份校验已通过。Step 3 起在此接入菜品库、菜单发布、投稿审核、已点菜肴、意见处理与成员管理。</view>
+  </view>
+</view>

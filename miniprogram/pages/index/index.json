@@ -1,6 +1,6 @@
 {
-  "navigationBarTitleText": "基础能力",
+  "navigationBarTitleText": "三菜一汤 · 今日报菜",
   "usingComponents": {
-    "cloud-tip-modal": "/components/cloudTipModal/index"
+    "privacy-modal": "/components/privacy-modal/privacy-modal"
   }
 }

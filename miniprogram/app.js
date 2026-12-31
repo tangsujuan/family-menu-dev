@@ -1,19 +1,42 @@
-// app.js
+const { env } = require('./config/env.js');
+
 App({
-  onLaunch: function () {
-    this.globalData = {
-      // env 参数说明：
-      // env 参数决定接下来小程序发起的云开发调用（wx.cloud.xxx）会请求到哪个云环境的资源
-      // 此处请填入环境 ID, 环境 ID 可在微信开发者工具右上顶部工具栏点击云开发按钮打开获取
-      env: "",
-    };
-    if (!wx.cloud) {
-      console.error("请使用 2.2.3 或以上的基础库以使用云能力");
-    } else {
-      wx.cloud.init({
-        env: this.globalData.env,
-        traceUser: true,
-      });
-    }
+  globalData: {
+    // login 返回：{ role, status, familyName, mealWindows, nickname }
+    user: null,
+    privacyAgreed: false
   },
+
+  onLaunch() {
+    if (!wx.cloud) {
+      wx.showModal({
+        title: '基础库版本过低',
+        content: '请升级微信至最新版本后重试。',
+        showCancel: false
+      });
+      return;
+    }
+    const options = { traceUser: true };
+    if (env) options.env = env;
+    wx.cloud.init(options);
+  },
+
+  /**
+   * 供页面调用的登录入口（避免 onLaunch 与页面渲染竞态）
+   * 返回 login 结果；未授权时 status 为 unauthorized，由页面跳转邀请码加入页
+   */
+  async ensureLogin() {
+    if (this.globalData.user && this.globalData.user.status === 'active') {
+      return this.globalData.user;
+    }
+    const res = await wx.cloud.callFunction({ name: 'userLogin', data: { action: 'login' } });
+    const user = res.result && res.result.data;
+    if (!user) throw new Error('登录返回数据为空');
+    this.globalData.user = user;
+    return user;
+  },
+
+  clearLogin() {
+    this.globalData.user = null;
+  }
 });
