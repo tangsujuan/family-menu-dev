@@ -54,23 +54,6 @@ Page({
     };
   },
 
-  onResetInvite() {
-    wx.showModal({
-      title: '重置邀请链接',
-      content: '重置后已发出的分享卡片立即失效，需要重新分享给家人。',
-      success: async (res) => {
-        if (!res.confirm) return;
-        try {
-          const out = await call('familyAuth', 'resetInviteCode');
-          this.setData({ inviteCode: out.inviteCode });
-          wx.showToast({ title: '已重置', icon: 'success' });
-        } catch (err) {
-          toastError(err);
-        }
-      }
-    });
-  },
-
   onRemove(e) {
     const { openid, name } = e.currentTarget.dataset;
     wx.showModal({

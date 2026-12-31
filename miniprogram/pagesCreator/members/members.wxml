@@ -3,8 +3,6 @@
     <view class="section-title">邀请家人</view>
     <view class="muted">点击下方按钮，直接微信转发给家人；家人点开卡片确认后即可加入，无需输入邀请码。</view>
     <button class="btn-primary share-btn" open-type="share">微信分享邀请家人</button>
-    <button class="btn-ghost reset-btn" bindtap="onResetInvite">重置邀请链接</button>
-    <view class="muted reset-tip">重置后已发出的分享卡片立即失效，需重新转发给家人。</view>
   </view>
 
   <view class="card">

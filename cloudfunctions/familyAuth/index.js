@@ -1,19 +1,12 @@
 /**
  * familyAuth：邀请码加入、成员管理
  * - joinByCode：未授权用户凭邀请码自助加入
- * - getMembers / resetInviteCode / removeMember：仅创建者
+ * - getMembers / removeMember：仅创建者
  */
 const { cloud, db, getConfig, requireCreator } = require('./auth.js');
 
 function normalizeCode(code) {
   return String(code || '').trim().toUpperCase();
-}
-
-function genInviteCode() {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 排除易混字符 0/O/1/I
-  let out = '';
-  for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
-  return out;
 }
 
 async function joinByCode(openid, inviteCode) {
@@ -80,19 +73,6 @@ async function getMembers() {
   };
 }
 
-async function resetInviteCode() {
-  await requireCreator();
-  const newCode = genInviteCode();
-  await db.collection('family_config').doc('default').update({
-    data: {
-      inviteCode: newCode,
-      inviteCodeUpdatedAt: db.serverDate(),
-      updatedAt: db.serverDate()
-    }
-  });
-  return { inviteCode: newCode };
-}
-
 async function removeMember(memberOpenid) {
   const { openid } = await requireCreator();
   const target = String(memberOpenid || '').trim();
@@ -114,8 +94,6 @@ exports.main = async (event = {}) => {
       return { code: 0, data: await joinByCode(OPENID, event.inviteCode) };
     case 'getMembers':
       return { code: 0, data: await getMembers() };
-    case 'resetInviteCode':
-      return { code: 0, data: await resetInviteCode() };
     case 'removeMember':
       return { code: 0, data: await removeMember(event.memberOpenid) };
     default:
