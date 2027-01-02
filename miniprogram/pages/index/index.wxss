@@ -141,3 +141,136 @@
   color: #9A8370;
   padding: 48rpx 0;
 }
+
+/* ===== 管理员：已点菜肴汇总 ===== */
+.filter-card {
+  margin-bottom: 20rpx;
+}
+
+.stat-row {
+  margin-top: 20rpx;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.stat-text {
+  flex: 1;
+}
+
+.confirm-tip {
+  margin-top: 12rpx;
+  line-height: 1.5;
+}
+
+.close-btn {
+  color: var(--color-primary);
+  font-size: 24rpx;
+  font-weight: 600;
+  padding: 8rpx 16rpx;
+  border: 1rpx solid var(--color-primary);
+  border-radius: 999rpx;
+  flex-shrink: 0;
+}
+
+.view-tabs {
+  margin-bottom: 20rpx;
+}
+
+.dish-card,
+.member-card {
+  margin-bottom: 20rpx;
+}
+
+.member-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.qty-badge {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.orderers {
+  margin-top: 16rpx;
+  padding-top: 14rpx;
+  border-top: 1rpx dashed var(--color-border);
+}
+
+.orderer {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 6rpx 0;
+}
+
+.orderer-line {
+  font-size: 26rpx;
+  color: var(--color-text);
+}
+
+.recipe-ops {
+  margin-top: 14rpx;
+}
+
+.recipe {
+  margin-top: 14rpx;
+  padding: 18rpx;
+  background: #FBF6EF;
+  border-radius: 16rpx;
+}
+
+.recipe-block + .recipe-block {
+  margin-top: 18rpx;
+}
+
+.recipe-title {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: var(--color-brown);
+  margin-bottom: 10rpx;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14rpx;
+  padding: 8rpx 0;
+}
+
+.step-no {
+  width: 36rpx;
+  height: 36rpx;
+  line-height: 36rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #FFFFFF;
+  font-size: 22rpx;
+  flex-shrink: 0;
+}
+
+.step-text {
+  flex: 1;
+  font-size: 26rpx;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.member-items {
+  margin-top: 14rpx;
+  padding-top: 12rpx;
+  border-top: 1rpx dashed var(--color-border);
+}
+
+.member-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16rpx;
+  padding: 8rpx 0;
+  font-size: 26rpx;
+  color: var(--color-text);
+}

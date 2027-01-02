@@ -9,6 +9,93 @@
 
   <view wx:if="{{loading}}" class="card loading">正在确认家庭身份…</view>
 
+  <!-- 管理员：今日报菜直接显示已点菜肴汇总 -->
+  <block wx:elif="{{isCreator}}">
+    <view class="card filter-card">
+      <view class="row">
+        <view class="section-title" style="margin-bottom:0;">已点菜肴汇总</view>
+        <picker mode="date" value="{{date}}" bindchange="onDateChange">
+          <view class="date-pick">{{date}} ▾</view>
+        </picker>
+      </view>
+      <view class="tabs meal-tabs">
+        <view class="tab {{item.active ? 'active' : ''}}" wx:for="{{mealFilters}}" wx:key="mealType"
+              data-meal="{{item.mealType}}" bindtap="onMealTap">{{item.name}}</view>
+      </view>
+      <view class="stat-row row">
+        <text class="muted stat-text">已报菜 {{totalOrders}} 人次 · 共 {{totalQuantity}} 份 · {{summaryDishes.length}} 道菜</text>
+        <text wx:if="{{isClosed}}" class="tag tag-red">{{isConfirmed ? '已确认截单' : '已截单'}}</text>
+        <text wx:elif="{{mealType !== 'all'}}" class="close-btn" bindtap="onConfirmOrders">确认报菜并截停</text>
+      </view>
+      <view wx:if="{{mealType === 'all' && !isClosed}}" class="muted confirm-tip">切换到具体餐次，可提前确认报菜并截停报菜时间</view>
+    </view>
+
+    <view class="tabs view-tabs">
+      <view class="tab {{viewMode === 'dish' ? 'active' : ''}}" data-mode="dish" bindtap="onViewMode">按菜品看做法</view>
+      <view class="tab {{viewMode === 'member' ? 'active' : ''}}" data-mode="member" bindtap="onViewMode">按成员看报菜</view>
+    </view>
+
+    <block wx:if="{{viewMode === 'dish'}}">
+      <view wx:if="{{!summaryDishes.length && !loading}}" class="card empty">该日期/餐次暂无已点菜肴</view>
+      <view class="card dish-card" wx:for="{{summaryDishes}}" wx:key="dishId">
+        <view class="row" data-id="{{item.dishId}}" bindtap="onViewDish">
+          <image class="thumb" src="{{item.imageFileID}}" mode="aspectFill" />
+          <view class="info">
+            <view class="row">
+              <text class="name">{{item.dishName}}</text>
+              <text class="qty-badge">×{{item.totalQuantity}}</text>
+            </view>
+            <view class="muted" style="margin-top:8rpx;">{{item.category}}{{item.cookTime ? ' · 约 ' + item.cookTime + ' 分钟' : ''}}</view>
+          </view>
+        </view>
+        <view class="orderers">
+          <view class="orderer" wx:for="{{item.orderers}}" wx:for-item="o" wx:key="index">
+            <text class="tag tag-gray">{{o.mealText}}</text>
+            <text class="orderer-line">{{o.line}}</text>
+          </view>
+        </view>
+        <view class="ops recipe-ops">
+          <text class="op" data-id="{{item.dishId}}" bindtap="onToggleRecipe">{{expandedId === item.dishId ? '收起做法' : '查看做法'}}</text>
+          <text class="op" data-id="{{item.dishId}}" bindtap="onViewDish">菜品详情</text>
+        </view>
+        <view wx:if="{{expandedId === item.dishId}}" class="recipe">
+          <view wx:if="{{item.ingredientsText}}" class="recipe-block">
+            <view class="recipe-title">主料 / 调料</view>
+            <view class="muted">{{item.ingredientsText}}</view>
+          </view>
+          <view class="recipe-block" wx:if="{{item.steps.length}}">
+            <view class="recipe-title">分步做法</view>
+            <view class="step" wx:for="{{item.steps}}" wx:for-item="s" wx:for-index="si" wx:key="si">
+              <text class="step-no">{{si + 1}}</text>
+              <text class="step-text">{{s}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view wx:if="{{!memberOrders.length && !loading}}" class="card empty">该日期/餐次暂无成员报菜</view>
+      <view class="card member-card" wx:for="{{memberOrders}}" wx:key="_id">
+        <view class="row">
+          <image wx:if="{{item.avatarUrl}}" class="avatar-img" src="{{item.avatarUrl}}" mode="aspectFill" />
+          <view wx:else class="avatar-fallback">{{item.avatarInitial}}</view>
+          <view class="name member-name">{{item.nickname || '家庭成员'}}</view>
+          <text class="tag tag-gray">{{item.mealText}} · {{item.itemCount}} 份</text>
+        </view>
+        <view class="muted" style="margin-top:6rpx;">提交于 {{item.timeText}}</view>
+        <view class="member-items">
+          <view class="member-item" wx:for="{{item.items}}" wx:for-item="it" wx:key="index"
+                data-id="{{it.dishId}}" bindtap="onViewDish">
+            <text>{{it.dishName || it.dishId}} ×{{it.quantity}}</text>
+            <text class="muted" wx:if="{{it.remark}}">{{it.remark}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+  </block>
+
+  <!-- 家庭成员：原有报菜视图 -->
   <block wx:else>
     <view class="card block">
       <view class="row">
