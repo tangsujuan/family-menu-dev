@@ -270,9 +270,5 @@ Page({
         }
       }
     });
-  },
-
-  goJoin() {
-    wx.navigateTo({ url: '/pages/join/join' });
   }
 });

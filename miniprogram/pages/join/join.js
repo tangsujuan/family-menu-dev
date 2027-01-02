@@ -15,19 +15,11 @@ Page({
     }
   },
 
-  onInput(e) {
-    this.setData({ inviteCode: e.detail.value.trim().toUpperCase() });
-  },
-
   async onSubmit() {
-    const code = this.data.inviteCode;
-    if (!code) {
-      wx.showToast({ title: '请向管理员获取邀请链接', icon: 'none' });
-      return;
-    }
+    if (!this.data.fromShare || !this.data.inviteCode || this.data.submitting) return;
     this.setData({ submitting: true });
     try {
-      await call('familyAuth', 'joinByCode', { inviteCode: code });
+      await call('familyAuth', 'joinByCode', { inviteCode: this.data.inviteCode });
       app.clearLogin();
       const user = await app.ensureLogin();
       wx.showToast({ title: user.role === 'creator' ? '创建者身份已绑定' : '加入成功', icon: 'success' });

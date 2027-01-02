@@ -1,7 +1,7 @@
 <view class="page-wrap">
   <view class="card invite-card">
     <view class="section-title">邀请家人</view>
-    <view class="muted">点击下方按钮，直接微信转发给家人；家人点开卡片确认后即可加入，无需输入邀请码。</view>
+    <view class="muted">点击下方按钮，直接微信转发给家人；家人点开卡片确认后即可加入。</view>
     <button class="btn-primary share-btn" open-type="share">微信分享邀请家人</button>
   </view>
 

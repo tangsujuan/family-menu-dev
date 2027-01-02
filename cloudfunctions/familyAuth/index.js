@@ -1,6 +1,6 @@
 /**
- * familyAuth：邀请码加入、成员管理
- * - joinByCode：未授权用户凭邀请码自助加入
+ * familyAuth：微信分享邀请加入、成员管理
+ * - joinByCode：未授权用户凭分享卡片携带的邀请令牌加入
  * - getMembers / removeMember：仅创建者
  */
 const { cloud, db, getConfig, requireCreator } = require('./auth.js');
@@ -11,11 +11,11 @@ function normalizeCode(code) {
 
 async function joinByCode(openid, inviteCode) {
   const code = normalizeCode(inviteCode);
-  if (!code) throw new Error('请输入家庭邀请码');
+  if (!code) throw new Error('邀请链接无效，请向管理员重新获取');
 
   const config = await getConfig();
   if (!config) throw new Error('家庭配置未初始化');
-  if (normalizeCode(config.inviteCode) !== code) throw new Error('邀请码不正确，请向创建者确认');
+  if (normalizeCode(config.inviteCode) !== code) throw new Error('邀请链接已失效，请向管理员重新获取');
 
   const { data } = await db.collection('users').where({ openid }).limit(1).get();
   const user = data[0];

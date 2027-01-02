@@ -72,9 +72,5 @@ Page({
   goCreator() {
     if (!this.data.user || this.data.user.role !== 'creator') return;
     wx.navigateTo({ url: '/pagesCreator/dashboard/dashboard' });
-  },
-
-  goJoin() {
-    wx.navigateTo({ url: '/pages/join/join' });
   }
 });
