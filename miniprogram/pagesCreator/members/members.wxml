@@ -16,4 +16,13 @@
       <text class="muted self" wx:if="{{!item.bound}}">未绑定</text>
     </view>
   </view>
+
+  <view class="card pending-card" wx:if="{{hasSlot && pending.length}}">
+    <view class="section-title">待登记的微信</view>
+    <view class="muted tip">家人微信打开一次小程序后，会在这里出现对应 openid；核对无误后点「登记为家庭成员」，自动写入数据库名单。</view>
+    <view class="pending-item" wx:for="{{pending}}" wx:key="openid">
+      <view class="muted pending-oid">{{item.openid}}</view>
+      <button class="btn-primary bind-btn" data-openid="{{item.openid}}" bindtap="onBindMember">登记为家庭成员</button>
+    </view>
+  </view>
 </view>

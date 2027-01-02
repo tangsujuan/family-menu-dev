@@ -31,3 +31,22 @@
   padding-left: 16rpx;
   flex-shrink: 0;
 }
+
+.pending-card {
+  margin-top: 24rpx;
+}
+
+.pending-item {
+  padding: 20rpx 0;
+  border-top: 1rpx solid var(--color-border);
+}
+
+.pending-oid {
+  word-break: break-all;
+  font-size: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.bind-btn {
+  width: 100%;
+}

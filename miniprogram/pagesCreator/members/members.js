@@ -16,7 +16,9 @@ function fmtDate(v) {
 Page({
   data: {
     currentOpenid: '',
-    list: []
+    list: [],
+    pending: [],
+    hasSlot: false
   },
 
   onShow() {
@@ -32,8 +34,21 @@ Page({
       }));
       this.setData({
         currentOpenid: res.currentOpenid || '',
-        list
+        list,
+        pending: res.pending || [],
+        hasSlot: !!res.hasSlot
       });
+    } catch (err) {
+      toastError(err);
+    }
+  },
+
+  async onBindMember(e) {
+    const openid = e.currentTarget.dataset.openid;
+    try {
+      await call('familyAuth', 'bindMember', { openid });
+      wx.showToast({ title: '已登记为家庭成员', icon: 'success' });
+      await this.loadMembers();
     } catch (err) {
       toastError(err);
     }
