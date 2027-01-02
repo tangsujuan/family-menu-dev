@@ -163,8 +163,10 @@ Page({
     if (menu) {
       const start = Number(menu.orderWindowStart) || 0;
       const end = Number(menu.orderDeadline) || 0;
-      if (menu.status === 'closed') {
-        windowText = `本餐已截单${end ? ' · 截止 ' + hhmm(end) : ''}`;
+      if (menu.status === 'closed' || menu.confirmed) {
+        windowText = menu.confirmed
+          ? '本餐报菜已确认截单，无法报菜或修改'
+          : `本餐已截单${end ? ' · 截止 ' + hhmm(end) : ''}`;
         windowClass = 'tag-red';
       } else if (start && now < start) {
         windowText = `报菜将于 ${hhmm(start)} 开始`;
@@ -222,7 +224,7 @@ Page({
   },
 
   async onSubmit() {
-    if (this.data.submitting) return;
+    if (this.data.submitting || !this.data.canSubmit) return;
     const current = this.data.mealWindows[this.data.mealIndex];
     if (!current) return;
     const items = this.data.dishes

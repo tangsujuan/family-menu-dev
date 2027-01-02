@@ -24,6 +24,11 @@
   flex: 1;
 }
 
+.confirm-tip {
+  margin-top: 12rpx;
+  line-height: 1.5;
+}
+
 .close-btn {
   color: var(--color-primary);
   font-size: 24rpx;

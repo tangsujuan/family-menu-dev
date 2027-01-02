@@ -42,6 +42,7 @@ Page({
     expandedId: '',
     viewMode: 'dish',
     isClosed: false,
+    isConfirmed: false,
     closing: false
   },
 
@@ -86,15 +87,20 @@ Page({
         avatarInitial: (m.nickname || '家').slice(0, 1)
       }));
       const closedMeals = res.closedMeals || [];
+      const confirmedMeals = res.confirmedMeals || [];
       const isClosed = this.data.mealType === 'all'
         ? closedMeals.length > 0
         : closedMeals.indexOf(this.data.mealType) >= 0;
+      const isConfirmed = this.data.mealType === 'all'
+        ? confirmedMeals.length > 0
+        : confirmedMeals.indexOf(this.data.mealType) >= 0;
       this.setData({
         dishes,
         memberOrders,
         totalOrders: res.totalOrders || 0,
         totalQuantity: res.totalQuantity || 0,
         isClosed,
+        isConfirmed,
         loading: false
       });
     } catch (err) {
@@ -103,23 +109,23 @@ Page({
     }
   },
 
-  /** 创建者手动提前截单，用于立即测试或临时收单；平时靠 dailyClose 定时触发 */
-  onCloseNow() {
+  /** 创建者提前确认报菜并截停报菜窗口；确认后家庭成员不可报菜、撤回或修改 */
+  onConfirmOrders() {
     if (this.data.closing || this.data.mealType === 'all') return;
     const mealName = MEAL_LABELS[this.data.mealType] || this.data.mealType;
     wx.showModal({
-      title: '立即截单',
-      content: `提前关闭 ${this.data.date} ${mealName} 的报菜窗口？截单后家庭成员不能再修改报菜，汇总名单保留。`,
+      title: '确认报菜并截停',
+      content: `确认 ${this.data.date} ${mealName} 的报菜名单并提前截停报菜？确认后家庭成员不能再报菜、撤回或修改报菜，汇总名单保留。`,
       success: async (res) => {
         if (!res.confirm) return;
         this.setData({ closing: true });
         try {
-          const out = await call('dailyClose', 'closeNow', {
+          const out = await call('dailyClose', 'confirmOrders', {
             date: this.data.date,
             mealType: this.data.mealType
           });
           wx.showToast({
-            title: out.alreadyClosed ? '本餐已截单' : '已截单',
+            title: out.alreadyConfirmed ? '本餐已确认' : (out.alreadyClosed ? '本餐已截单' : '已确认并截停'),
             icon: 'success'
           });
           await this.loadSummary();

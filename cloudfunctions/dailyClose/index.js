@@ -29,9 +29,10 @@ function bjDateOf(ms) {
   return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
 }
 
-/** 关闭单个餐次：落菜单最终状态与统计，并给有效报菜打上关单标记 */
-async function closeMeal(menu, reason) {
+/** 关闭单个餐次：落菜单最终状态与统计，并给有效报菜打上关单/确认标记 */
+async function closeMeal(menu, reason, confirmed) {
   const closedAt = db.serverDate();
+  const flag = confirmed ? { confirmed: true, confirmedAt: closedAt } : {};
   const { data: orders } = await db.collection('orders')
     .where({ date: menu.date, mealType: menu.mealType, status: 'active' })
     .limit(500).get();
@@ -42,18 +43,18 @@ async function closeMeal(menu, reason) {
     for (const it of items) totalQuantity += Number(it && it.quantity) || 0;
     // 逐条更新：兼容文档型与 PostgreSQL 模式，家庭数据量小，无性能压力
     await db.collection('orders').doc(o._id).update({
-      data: { closed: true, closedAt, closedReason: reason }
+      data: Object.assign({ closed: true, closedAt, closedReason: reason }, flag)
     });
   }
 
   await db.collection('menus').doc(menu._id).update({
-    data: {
+    data: Object.assign({
       status: 'closed',
       closedAt,
       closedReason: reason,
       closedOrderCount: orders.length,
       closedQuantity: totalQuantity
-    }
+    }, flag)
   });
 
   return {
@@ -61,6 +62,7 @@ async function closeMeal(menu, reason) {
     mealType: menu.mealType,
     closedOrders: orders.length,
     closedQuantity: totalQuantity,
+    confirmed: !!confirmed,
     reason
   };
 }
@@ -98,7 +100,7 @@ async function runTimer() {
   };
 }
 
-/** 创建者主动截单：可提前关闭指定日期/餐次，用于测试或临时提前收单 */
+/** 创建者主动截单 / 确认报菜：提前关闭指定日期/餐次，确认后成员不可报菜、撤回或修改 */
 async function manualClose(event) {
   await requireCreator();
   const date = str(event.date) || getBeijingNow().date;
@@ -106,20 +108,28 @@ async function manualClose(event) {
   const mealType = str(event.mealType);
   if (MEAL_TYPES.indexOf(mealType) < 0) throw new Error('餐次不正确');
 
+  const confirmed = event.confirm === true || event.action === 'confirmOrders';
   const { data } = await db.collection('menus')
     .where({ date, mealType })
     .limit(1).get();
   const menu = data[0];
   if (!menu) throw new Error('该餐次尚未发布菜单');
   if (menu.status === 'closed') {
-    return { alreadyClosed: true, date, mealType, closedAt: toMs(menu.closedAt) };
+    return {
+      alreadyClosed: true,
+      alreadyConfirmed: !!menu.confirmed,
+      confirmed: !!menu.confirmed,
+      date,
+      mealType,
+      closedAt: toMs(menu.closedAt)
+    };
   }
-  const result = await closeMeal(menu, 'manual');
-  return Object.assign({ alreadyClosed: false, source: 'manual' }, result);
+  const result = await closeMeal(menu, confirmed ? 'confirmed' : 'manual', confirmed);
+  return Object.assign({ alreadyClosed: false, source: confirmed ? 'confirm' : 'manual' }, result);
 }
 
 exports.main = async (event = {}) => {
-  if (event.action === 'closeNow') {
+  if (event.action === 'closeNow' || event.action === 'confirmOrders') {
     return { code: 0, data: await manualClose(event) };
   }
   // 定时触发无 OPENID，SOURCE 为 'wx_trigger'；其余入口一律要求创建者身份

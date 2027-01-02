@@ -53,7 +53,9 @@ async function submit(event) {
     .limit(1).get();
   const menu = menus[0];
   if (!menu) throw new Error('该餐次尚未发布菜单');
-  if (menu.status === 'closed') throw new Error('本餐报菜已截单，无法修改');
+  if (menu.status === 'closed' || menu.confirmed) {
+    throw new Error(menu.confirmed ? '本餐报菜已确认截单，无法报菜或修改' : '本餐报菜已截单，无法修改');
+  }
 
   const nowMs = Date.now();
   const startMs = toMs(menu.orderWindowStart);
@@ -191,6 +193,7 @@ async function summary(event) {
     .where({ date, status: 'closed' })
     .limit(20).get();
   const closedMeals = menus.map((m) => m.mealType);
+  const confirmedMeals = menus.filter((m) => m.confirmed).map((m) => m.mealType);
 
   const dishes = Array.from(dishMap.values()).sort((a, b) => b.totalQuantity - a.totalQuantity);
   memberOrders.sort((a, b) => b.updatedAt - a.updatedAt);
@@ -200,6 +203,7 @@ async function summary(event) {
     dishes,
     memberOrders,
     closedMeals,
+    confirmedMeals,
     totalOrders: memberOrders.length,
     totalQuantity: dishes.reduce((s, d) => s + d.totalQuantity, 0)
   };
