@@ -91,16 +91,21 @@ exports.main = async (event = {}) => {
     return { code: 0, data: await updateProfile(OPENID, event) };
   }
 
-  return {
-    code: 0,
-    data: {
-      role: user.role,
-      status: user.status,
-      nickname: user.nickname || '',
-      avatarUrl: user.avatarUrl || '',
-      familyName: config.familyName || '田螺老王子的饭桌',
-      mealWindows: config.mealWindows || [],
-      serverDate: now.date
-    }
+  const payload = {
+    role: user.role,
+    status: user.status,
+    nickname: user.nickname || '',
+    avatarUrl: user.avatarUrl || '',
+    familyName: config.familyName || '田螺老王子的饭桌',
+    mealWindows: config.mealWindows || [],
+    serverDate: now.date
   };
+  // 仅未登记时回传当前 openid 与名单绑定进度，便于管理员在控制台一次性核对绑定
+  if (!bound) {
+    payload.currentOpenid = OPENID;
+    payload.fixedTotalCount = fixed.length;
+    payload.fixedBoundCount = fixed.filter((m) => String((m && m.openid) || '').trim()).length;
+  }
+
+  return { code: 0, data: payload };
 };

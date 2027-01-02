@@ -1,6 +1,14 @@
 <view class="page-wrap">
   <view class="card">
     <view class="section-title">未登记的家庭成员</view>
-    <view class="muted">此微信号尚未登记在固定家庭成员名单中，请联系管理员在数据库中登记后再试。</view>
+    <view class="muted">此微信号尚未匹配固定家庭成员名单。把下方 openid 复制给管理员，填入 family_config.default.fixedMembers 中对应微信号的 openid 字段即可。</view>
+    <view class="openid-box" wx:if="{{openid}}">
+      <view class="openid-label">当前微信 openid</view>
+      <view class="openid-value">{{openid}}</view>
+      <button class="btn-primary copy-btn" bindtap="onCopyOpenid">复制 openid</button>
+    </view>
+    <view class="muted status" wx:if="{{fixedTotalCount > 0}}">名单已配置 {{fixedTotalCount}} 人，已绑定 {{fixedBoundCount}} 人</view>
+    <view class="muted status" wx:else>名单未配置：请先在 family_config.default 新增 fixedMembers 数组</view>
+    <button class="btn-ghost retry-btn" bindtap="onRetry">已登记，重新进入</button>
   </view>
 </view>
