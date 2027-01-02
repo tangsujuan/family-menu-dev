@@ -12,7 +12,7 @@ Page({
     const menuReview = !!(options && options.mode === 'menuReview');
     this.setData({ menuReview });
     if (menuReview) {
-      wx.setNavigationBarTitle({ title: '发布菜单 · 投稿审核' });
+      wx.setNavigationBarTitle({ title: '工作台' });
     }
   },
 

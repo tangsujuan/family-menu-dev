@@ -1,6 +1,6 @@
 <view class="page-wrap">
   <view class="hero card">
-    <view class="eyebrow">{{menuReview ? '发布与审核' : '创建者工作台'}}</view>
+    <view class="eyebrow">{{menuReview ? '工作台' : '创建者工作台'}}</view>
     <view class="family">{{familyName}}</view>
     <view class="muted hero-sub">{{menuReview ? '发布每日菜单、审核成员投稿' : '在架菜品 ' + stats.activeDishes + ' 道 · 待审核投稿 ' + stats.pendingDishes + ' 道'}}</view>
   </view>

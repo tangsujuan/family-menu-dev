@@ -2,7 +2,7 @@ const { env } = require('./config/env.js');
 
 const CREATOR_TAB_TEXT = {
   1: '菜品库',
-  2: '发布菜单、投稿审核'
+  2: '工作台'
 };
 const MEMBER_TAB_TEXT = {
   1: '传菜品',
