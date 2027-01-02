@@ -22,7 +22,7 @@
     </view>
     <view class="grid-item card" bindtap="goMembers">
       <view class="grid-title">成员管理</view>
-      <view class="muted">微信分享邀请与成员移除</view>
+      <view class="muted">固定成员名单与绑定状态</view>
     </view>
     <view class="grid-item card" bindtap="goOrders">
       <view class="grid-title">已点菜肴</view>

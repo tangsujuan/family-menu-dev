@@ -1,7 +1,8 @@
 /**
- * userLogin：静默登录
- * - 创建者首次打开自动绑定并锁定 family_config.creatorOpenid
- * - 返回角色与四餐窗口，绝不返回 inviteCode / creatorOpenid / 全员 openid
+ * userLogin：固定家庭成员名单登录
+ * - 身份以 family_config.default.fixedMembers 中的 openid 为准；wxid 仅作备注（小程序无法读取 wxid）
+ * - 未登记的 openid 一律返回 status=unauthorized，并在 users 留一条记录便于控制台采集 openid
+ * - 返回角色与四餐窗口，绝不返回 fixedMembers / creatorOpenid / 全员 openid
  */
 const { cloud, db, getBeijingNow, getConfig } = require('./auth.js');
 
@@ -10,6 +11,11 @@ async function updateProfile(OPENID, event) {
   const nickname = String(event.nickname || '').trim().slice(0, 30);
   const avatarUrl = String(event.avatarUrl || '').trim().slice(0, 500);
   if (!nickname && !avatarUrl) throw new Error('请先选择头像或填写昵称');
+
+  const { data: allowed } = await db.collection('users')
+    .where({ openid: OPENID, status: 'active' })
+    .limit(1).get();
+  if (!allowed.length) throw new Error('此微信号未登记为家庭成员');
 
   const patch = { updatedAt: db.serverDate() };
   if (nickname) patch.nickname = nickname;
@@ -49,34 +55,21 @@ exports.main = async (event = {}) => {
   const config = await getConfig();
   if (!config) throw new Error('家庭配置未初始化，请先写入 family_config.default');
 
-  let creatorOpenid = String(config.creatorOpenid || '').trim();
+  const fixed = Array.isArray(config.fixedMembers) ? config.fixedMembers : [];
+  const matched = fixed.filter((m) => String((m && m.openid) || '').trim() === OPENID)[0];
+  const isCreator = !!matched && matched.role === 'creator';
+  const bound = !!matched;
   const now = getBeijingNow();
 
-  // 首次绑定创建者：空字符串、null、字段缺失都视为未绑定
-  if (!creatorOpenid) {
-    await db.collection('family_config').doc('default').update({
-      data: {
-        creatorOpenid: OPENID,
-        updatedAt: db.serverDate()
-      }
-    });
-    // 回读一次，并发下以库里最终值为准，避免两个微信号同时被认成创建者
-    const fresh = await getConfig();
-    creatorOpenid = String((fresh && fresh.creatorOpenid) || '').trim();
-  }
-
-  const { data } = await db.collection('users')
-    .where({ openid: OPENID })
-    .limit(1).get();
-
+  const { data } = await db.collection('users').where({ openid: OPENID }).limit(1).get();
   let user = data[0];
-  const isCreator = creatorOpenid === OPENID;
 
   if (!user) {
     const doc = {
       openid: OPENID,
+      wxid: matched ? String(matched.wxid || '') : '',
       role: isCreator ? 'creator' : 'member',
-      status: isCreator ? 'active' : 'unauthorized',
+      status: bound ? 'active' : 'unauthorized',
       createdAt: db.serverDate(),
       updatedAt: db.serverDate(),
       lastLoginAt: db.serverDate()
@@ -85,9 +78,10 @@ exports.main = async (event = {}) => {
     user = Object.assign({ _id: added._id }, doc);
   } else {
     const patch = { lastLoginAt: db.serverDate(), updatedAt: db.serverDate() };
-    if (isCreator && (user.role !== 'creator' || user.status !== 'active')) {
-      patch.role = 'creator';
+    if (bound) {
       patch.status = 'active';
+      patch.role = isCreator ? 'creator' : 'member';
+      if (matched.wxid) patch.wxid = String(matched.wxid);
     }
     await db.collection('users').doc(user._id).update({ data: patch });
     user = Object.assign({}, user, patch);

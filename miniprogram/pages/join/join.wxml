@@ -1,9 +1,6 @@
 <view class="page-wrap">
   <view class="card">
-    <view class="section-title">{{fromShare ? '管理员邀请你加入' : '加入家庭'}}</view>
-    <view class="muted" style="margin-bottom:28rpx;">
-      {{fromShare ? '已收到管理员的微信分享邀请，点击下方按钮即可加入家庭。' : '本家庭仅支持管理员微信分享邀请加入，请向管理员索取邀请卡片。'}}
-    </view>
-    <button wx:if="{{fromShare}}" class="btn-primary submit" loading="{{submitting}}" bindtap="onSubmit">确认加入家庭</button>
+    <view class="section-title">未登记的家庭成员</view>
+    <view class="muted">此微信号尚未登记在固定家庭成员名单中，请联系管理员在数据库中登记后再试。</view>
   </view>
 </view>

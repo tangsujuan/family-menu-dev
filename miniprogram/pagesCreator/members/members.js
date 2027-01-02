@@ -15,7 +15,6 @@ function fmtDate(v) {
 
 Page({
   data: {
-    inviteCode: '',
     currentOpenid: '',
     list: []
   },
@@ -28,48 +27,15 @@ Page({
     try {
       const res = await call('familyAuth', 'getMembers');
       const list = (res.members || []).map((m) => Object.assign({}, m, {
-        roleText: m.role === 'creator' ? '创建者' : '使用者',
+        roleText: m.role === 'creator' ? '管理员' : '家庭成员',
         createdAtText: fmtDate(m.createdAt)
       }));
       this.setData({
-        inviteCode: res.inviteCode || '',
         currentOpenid: res.currentOpenid || '',
         list
       });
     } catch (err) {
       toastError(err);
     }
-  },
-
-  /**
-   * 管理员点击「微信分享邀请家人」后，微信弹出好友选择列表
-   * 分享卡片携带邀请令牌，家人点开直接进入加入页，无需手动输码
-   */
-  onShareAppMessage() {
-    const app = getApp();
-    const familyName = (app.globalData.user && app.globalData.user.familyName) || '田螺老王子的饭桌';
-    return {
-      title: `${familyName} · 邀请你一起报菜`,
-      path: `/pages/join/join?invite=${encodeURIComponent(this.data.inviteCode || '')}`
-    };
-  },
-
-  onRemove(e) {
-    const { openid, name } = e.currentTarget.dataset;
-    wx.showModal({
-      title: '移除成员',
-      content: `移除后「${name}」将无法继续家庭报菜，之后需由管理员重新分享邀请。`,
-      confirmColor: '#D9534F',
-      success: async (res) => {
-        if (!res.confirm) return;
-        try {
-          await call('familyAuth', 'removeMember', { memberOpenid: openid });
-          wx.showToast({ title: '已移除', icon: 'success' });
-          this.loadMembers();
-        } catch (err) {
-          toastError(err);
-        }
-      }
-    });
   }
 });

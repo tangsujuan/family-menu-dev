@@ -27,7 +27,7 @@ async function requireActiveUser() {
   const { data } = await db.collection('users')
     .where({ openid: OPENID, status: 'active' })
     .limit(1).get();
-  if (!data.length) throw new Error('尚未加入家庭，请联系管理员获取微信分享邀请');
+  if (!data.length) throw new Error('此微信号未登记为家庭成员，请联系管理员');
   return { openid: OPENID, user: data[0] };
 }
 

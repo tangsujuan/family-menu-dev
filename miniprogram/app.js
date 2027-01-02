@@ -23,7 +23,7 @@ App({
 
   /**
    * 供页面调用的登录入口（避免 onLaunch 与页面渲染竞态）
-   * 返回 login 结果；未授权时 status 为 unauthorized，由页面跳转微信分享邀请页
+   * 返回 login 结果；未登记时 status 为 unauthorized，由页面跳转成员登记提示页
    */
   async ensureLogin() {
     if (this.globalData.user && this.globalData.user.status === 'active') {
