@@ -1,3 +1,4 @@
+const app = getApp();
 const { call, toastError } = require('../../utils/cloud.js');
 const { pickAndUploadDishImage } = require('../../utils/image.js');
 
@@ -22,6 +23,9 @@ function decorate(item) {
   });
 }
 
+const cachedUser = app.globalData.user;
+const cachedCreator = !!(cachedUser && cachedUser.status === 'active' && cachedUser.role === 'creator');
+
 Page({
   data: {
     tab: 'feedback',
@@ -38,11 +42,61 @@ Page({
     reason: '',
     imageFileID: '',
     suggestionList: [],
-    submitting: false
+    submitting: false,
+    isCreator: cachedCreator,
+    ready: !!cachedUser,
+    familyName: '',
+    stats: { activeDishes: 0, pendingDishes: 0, pendingFeedback: 0 }
   },
 
-  onShow() {
-    this.loadAll();
+  async onShow() {
+    try {
+      const user = await app.ensureLogin();
+      const isCreator = user.status === 'active' && user.role === 'creator';
+      wx.setNavigationBarTitle({ title: isCreator ? '工作台' : '提意见' });
+      this.setData({
+        isCreator,
+        ready: true,
+        familyName: user.familyName || '田螺老王子的饭桌'
+      });
+      if (isCreator) {
+        this.loadCreatorStats();
+      } else {
+        this.loadAll();
+      }
+    } catch (err) {
+      this.setData({ ready: true });
+      toastError(err);
+    }
+  },
+
+  /** ===== 管理员：工作台 ===== */
+  async loadCreatorStats() {
+    try {
+      const [dishStats, fbRes, sgRes] = await Promise.all([
+        call('dishService', 'stats'),
+        call('feedbackService', 'list', { status: 'pending' }),
+        call('suggestionService', 'list', { status: 'pending' })
+      ]);
+      const pendingFeedback = ((fbRes && fbRes.list) || []).length + ((sgRes && sgRes.list) || []).length;
+      this.setData({
+        stats: Object.assign({ activeDishes: 0, pendingDishes: 0 }, dishStats || {}, { pendingFeedback })
+      });
+    } catch (err) {
+      toastError(err);
+    }
+  },
+
+  goMenuPublish() {
+    wx.navigateTo({ url: '/pagesCreator/menu-publish/menu-publish' });
+  },
+
+  goReview() {
+    wx.navigateTo({ url: '/pagesCreator/dish-review/dish-review' });
+  },
+
+  goMembers() {
+    wx.navigateTo({ url: '/pagesCreator/members/members' });
   },
 
   async loadAll() {

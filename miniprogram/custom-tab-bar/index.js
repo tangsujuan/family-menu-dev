@@ -12,7 +12,6 @@ const TABS = [
     pagePath: '/pages/dish-upload/dish-upload',
     text: '传菜品',
     creatorText: '菜品库',
-    creatorUrl: '/pagesCreator/dish-list/dish-list',
     iconPath: '/images/tabbar/tab-upload.png',
     selectedIconPath: '/images/tabbar/tab-upload-active.png'
   },
@@ -20,7 +19,6 @@ const TABS = [
     pagePath: '/pages/suggest/suggest',
     text: '提意见',
     creatorText: '工作台',
-    creatorUrl: '/pagesCreator/dashboard/dashboard?mode=menuReview',
     iconPath: '/images/tabbar/tab-feedback.png',
     selectedIconPath: '/images/tabbar/tab-feedback-active.png'
   },
@@ -80,25 +78,8 @@ Component({
 
     onTap(e) {
       const i = Number(e.currentTarget.dataset.index);
-      const user = app.globalData && app.globalData.user;
-      if (!user) {
-        app.ensureLogin().then(() => this.handleTap(i)).catch(() => this.handleTap(i));
-        return;
-      }
-      this.handleTap(i);
-    },
-
-    handleTap(i) {
       const tab = TABS[i];
-      if (!tab) return;
-      const user = app.globalData && app.globalData.user;
-      const isCreator = !!(user && user.status === 'active' && user.role === 'creator');
-      // 管理员直接打开管理页面，不切换到原标签页，避免任何闪现
-      if (isCreator && tab.creatorUrl) {
-        wx.navigateTo({ url: tab.creatorUrl });
-        return;
-      }
-      if (i === this.data.selected) return;
+      if (!tab || i === this.data.selected) return;
       wx.switchTab({ url: tab.pagePath });
     }
   }
