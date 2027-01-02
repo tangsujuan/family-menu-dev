@@ -27,7 +27,7 @@ view, text, image, button, input {
 
 .page-wrap {
   min-height: 100vh;
-  padding: 32rpx 24rpx 48rpx;
+  padding: 32rpx 24rpx 160rpx;
 }
 
 .card {

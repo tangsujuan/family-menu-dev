@@ -1,14 +1,5 @@
 const { env } = require('./config/env.js');
 
-const CREATOR_TAB_TEXT = {
-  1: '菜品库',
-  2: '工作台'
-};
-const MEMBER_TAB_TEXT = {
-  1: '传菜品',
-  2: '提意见'
-};
-
 App({
   globalData: {
     // login 返回：{ role, status, familyName, mealWindows, nickname }
@@ -36,37 +27,28 @@ App({
    */
   async ensureLogin() {
     if (this.globalData.user && this.globalData.user.status === 'active') {
-      this.applyTabBar(this.globalData.user);
       return this.globalData.user;
     }
     return this.refreshUser();
   },
 
-  /** 按角色切换底部标签栏文案：管理员显示管理入口，成员显示原有入口 */
-  applyTabBar(user) {
-    const isCreator = user && user.role === 'creator' && user.status === 'active';
-    const texts = isCreator ? CREATOR_TAB_TEXT : MEMBER_TAB_TEXT;
-    Object.keys(texts).forEach((indexStr) => {
-      try {
-        wx.setTabBarItem({ index: Number(indexStr), text: texts[indexStr] });
-      } catch (e) {
-        // 基础库不支持动态标签栏时保留 app.json 默认文案
-      }
-    });
-  },
-
   /** 重新拉取登录态（含最新微信头像与昵称），用于资料更新后同步全局缓存 */
   async refreshUser() {
-    const res = await wx.cloud.callFunction({ name: 'userLogin', data: { action: 'login' } });
-    const user = res.result && res.result.data;
-    if (!user) throw new Error('登录返回数据为空');
-    this.globalData.user = user;
-    this.applyTabBar(user);
-    return user;
+    if (this._loginPromise) return this._loginPromise;
+    this._loginPromise = wx.cloud.callFunction({ name: 'userLogin', data: { action: 'login' } })
+      .then((res) => {
+        const user = res.result && res.result.data;
+        if (!user) throw new Error('登录返回数据为空');
+        this.globalData.user = user;
+        return user;
+      })
+      .finally(() => {
+        this._loginPromise = null;
+      });
+    return this._loginPromise;
   },
 
   clearLogin() {
     this.globalData.user = null;
-    this.applyTabBar(null);
   }
 });

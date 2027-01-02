@@ -1,4 +1,4 @@
-<view wx:if="{{showMemberView}}" class="page-wrap">
+<view class="page-wrap">
   <view class="card">
     <view class="section-title">上传新菜品</view>
     <view class="muted" style="margin-bottom:20rpx;">上传图片与做法（可选），提交后由创建者审核上架；也可先只提菜名，在「提意见」里给建议。</view>
