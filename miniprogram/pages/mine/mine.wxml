@@ -13,9 +13,9 @@
   </view>
 
   <view class="card block" wx:if="{{user && user.role === 'creator'}}">
-    <view class="section-title">创建者工作台</view>
-    <view class="menu-item" bindtap="goCreator">
-      <text>管理菜品、菜单、投稿与成员</text>
+    <view class="section-title">意见与建议</view>
+    <view class="menu-item" bindtap="goFeedback">
+      <text>回复菜品意见、审核新菜建议</text>
       <text class="arrow">›</text>
     </view>
   </view>

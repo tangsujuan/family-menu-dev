@@ -4,7 +4,16 @@ const { call, toastError } = require('../../utils/cloud.js');
 Page({
   data: {
     familyName: '',
+    menuReview: false,
     stats: { activeDishes: 0, pendingDishes: 0, pendingFeedback: 0 }
+  },
+
+  onLoad(options) {
+    const menuReview = !!(options && options.mode === 'menuReview');
+    this.setData({ menuReview });
+    if (menuReview) {
+      wx.setNavigationBarTitle({ title: '发布菜单 · 投稿审核' });
+    }
   },
 
   async onShow() {

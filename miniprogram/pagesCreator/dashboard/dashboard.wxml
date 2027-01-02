@@ -1,12 +1,12 @@
 <view class="page-wrap">
   <view class="hero card">
-    <view class="eyebrow">创建者工作台</view>
+    <view class="eyebrow">{{menuReview ? '发布与审核' : '创建者工作台'}}</view>
     <view class="family">{{familyName}}</view>
-    <view class="muted hero-sub">在架菜品 {{stats.activeDishes}} 道 · 待审核投稿 {{stats.pendingDishes}} 道</view>
+    <view class="muted hero-sub">{{menuReview ? '发布每日菜单、审核成员投稿' : '在架菜品 ' + stats.activeDishes + ' 道 · 待审核投稿 ' + stats.pendingDishes + ' 道'}}</view>
   </view>
 
   <view class="grid">
-    <view class="grid-item card" bindtap="goDishList">
+    <view wx:if="{{!menuReview}}" class="grid-item card" bindtap="goDishList">
       <view class="grid-title">菜品库</view>
       <view class="muted">新建、编辑、上下架</view>
     </view>
@@ -24,11 +24,11 @@
       <view class="grid-title">成员管理</view>
       <view class="muted">固定成员名单与绑定状态</view>
     </view>
-    <view class="grid-item card" bindtap="goOrders">
+    <view wx:if="{{!menuReview}}" class="grid-item card" bindtap="goOrders">
       <view class="grid-title">已点菜肴</view>
       <view class="muted">按菜品汇总与做法</view>
     </view>
-    <view class="grid-item card" bindtap="goFeedback">
+    <view wx:if="{{!menuReview}}" class="grid-item card" bindtap="goFeedback">
       <view class="grid-title">
         意见与建议<text class="badge" wx:if="{{stats.pendingFeedback > 0}}">{{stats.pendingFeedback}}</text>
       </view>

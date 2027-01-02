@@ -1,3 +1,4 @@
+const app = getApp();
 const { call, toastError } = require('../../utils/cloud.js');
 const { pickAndUploadDishImage } = require('../../utils/image.js');
 
@@ -42,7 +43,31 @@ Page({
   },
 
   onShow() {
-    this.loadAll();
+    this.checkCreatorEntry();
+  },
+
+  onTabItemTap() {
+    this._creatorEntered = false;
+    this.checkCreatorEntry();
+  },
+
+  /** 管理员点「发布菜单、投稿审核」标签时进入管理入口；成员保持提意见 */
+  async checkCreatorEntry() {
+    if (this._creatorEntered || this._creatorChecking) return;
+    this._creatorChecking = true;
+    try {
+      const user = await app.ensureLogin();
+      if (user.role === 'creator' && user.status === 'active') {
+        this._creatorEntered = true;
+        wx.navigateTo({ url: '/pagesCreator/dashboard/dashboard?mode=menuReview' });
+        return;
+      }
+      this.loadAll();
+    } catch (err) {
+      toastError(err);
+    } finally {
+      this._creatorChecking = false;
+    }
   },
 
   async loadAll() {

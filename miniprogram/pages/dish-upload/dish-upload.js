@@ -25,12 +25,35 @@ Page({
   },
 
   onShow() {
-    this.loadMine();
+    this.checkCreatorEntry();
+  },
+
+  onTabItemTap() {
+    this._creatorEntered = false;
+    this.checkCreatorEntry();
+  },
+
+  /** 管理员点「菜品库」标签时直接进入菜品库页面；成员保持传菜品 */
+  async checkCreatorEntry() {
+    if (this._creatorEntered || this._creatorChecking) return;
+    this._creatorChecking = true;
+    try {
+      const user = await app.ensureLogin();
+      if (user.role === 'creator' && user.status === 'active') {
+        this._creatorEntered = true;
+        wx.navigateTo({ url: '/pagesCreator/dish-list/dish-list' });
+        return;
+      }
+      this.loadMine();
+    } catch (err) {
+      toastError(err);
+    } finally {
+      this._creatorChecking = false;
+    }
   },
 
   async loadMine() {
     try {
-      await app.ensureLogin();
       const res = await call('dishService', 'mySubmissions');
       const mine = (res.list || []).map((d) => {
         const meta = STATUS_META[d.status] || { text: d.status, cls: 'tag-gray' };

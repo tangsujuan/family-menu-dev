@@ -69,8 +69,8 @@ Page({
     }
   },
 
-  goCreator() {
+  goFeedback() {
     if (!this.data.user || this.data.user.role !== 'creator') return;
-    wx.navigateTo({ url: '/pagesCreator/dashboard/dashboard' });
+    wx.navigateTo({ url: '/pagesCreator/feedback/feedback' });
   }
 });
