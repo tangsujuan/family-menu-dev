@@ -6,12 +6,9 @@
       <text class="tag">{{dish.category}}</text>
     </view>
     <view class="muted meta">
-      <block wx:if="{{dish.cookTime}}">约 {{dish.cookTime}} 分钟 · </block>
-      {{dish.steps.length}} 个步骤
+      <block wx:if="{{dish.cookTime}}">约 {{dish.cookTime}} 分钟<block wx:if="{{dish.steps.length}}"> · </block></block>
+      <block wx:if="{{dish.steps.length}}">{{dish.steps.length}} 个步骤</block>
       <block wx:if="{{dish.status !== 'active'}}"> · {{statusText}}</block>
-    </view>
-    <view wx:if="{{dish.tags.length}}" class="tags">
-      <text class="chip" wx:for="{{dish.tags}}" wx:key="*this">{{item}}</text>
     </view>
     <view wx:if="{{dish.reviewNote}}" class="muted reject-note">驳回原因：{{dish.reviewNote}}</view>
   </view>
@@ -23,7 +20,7 @@
     </view>
   </view>
 
-  <view class="card" style="margin-top:24rpx;">
+  <view class="card" style="margin-top:24rpx;" wx:if="{{dish.steps.length}}">
     <view class="section-title">做法步骤</view>
     <view class="step" wx:for="{{dish.steps}}" wx:key="index">
       <text class="step-no">{{index + 1}}</text>

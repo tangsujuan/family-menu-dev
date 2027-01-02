@@ -1,7 +1,7 @@
 <view class="page-wrap">
   <view class="card">
     <view class="section-title">上传新菜品</view>
-    <view class="muted" style="margin-bottom:20rpx;">上传图片与分步做法，提交后由创建者审核上架；也可先只提菜名，在「提意见」里给建议。</view>
+    <view class="muted" style="margin-bottom:20rpx;">上传图片与做法（可选），提交后由创建者审核上架；也可先只提菜名，在「提意见」里给建议。</view>
 
     <view class="field">
       <view class="field-label">菜品图片（必填）</view>
@@ -35,7 +35,7 @@
     </view>
 
     <view class="field">
-      <view class="field-label">分步做法（每步一条，至少 1 步）</view>
+      <view class="field-label">分步做法（可选，每步一条）</view>
       <view class="step-row" wx:for="{{form.steps}}" wx:key="index">
         <text class="step-no">{{index + 1}}</text>
         <input class="field-input step-input" placeholder="这一小步做什么" value="{{item}}" data-index="{{index}}" bindinput="onStepInput" />

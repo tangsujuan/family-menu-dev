@@ -15,7 +15,6 @@ Page({
       name: '',
       ingredientsText: '',
       cookTime: '',
-      tagsText: '',
       steps: ['']
     }
   },
@@ -36,7 +35,6 @@ Page({
           name: d.name || '',
           ingredientsText: (d.ingredients || []).join('、'),
           cookTime: d.cookTime ? String(d.cookTime) : '',
-          tagsText: (d.tags || []).join('、'),
           steps: (d.steps && d.steps.length) ? d.steps : ['']
         }
       });
@@ -93,8 +91,7 @@ Page({
       imageFileID: f.imageFileID,
       ingredients: f.ingredientsText,
       steps: f.steps,
-      cookTime: f.cookTime,
-      tags: f.tagsText
+      cookTime: f.cookTime
     };
     this.setData({ saving: true });
     try {

@@ -50,7 +50,7 @@
           <view class="recipe-title">主料 / 调料</view>
           <view class="muted">{{item.ingredientsText}}</view>
         </view>
-        <view class="recipe-block">
+        <view class="recipe-block" wx:if="{{item.steps.length}}">
           <view class="recipe-title">分步做法</view>
           <view class="step" wx:for="{{item.steps}}" wx:for-item="s" wx:for-index="si" wx:key="si">
             <text class="step-no">{{si + 1}}</text>

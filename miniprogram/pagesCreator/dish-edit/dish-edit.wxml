@@ -26,19 +26,13 @@
       <input class="field-input" placeholder="番茄、鸡蛋、盐" value="{{form.ingredientsText}}" data-key="ingredientsText" bindinput="onInput" />
     </view>
 
-    <view class="row gap">
-      <view class="field half">
-        <view class="field-label">预计耗时（分钟）</view>
-        <input class="field-input" type="number" placeholder="15" value="{{form.cookTime}}" data-key="cookTime" bindinput="onInput" />
-      </view>
-      <view class="field half">
-        <view class="field-label">标签（可选）</view>
-        <input class="field-input" placeholder="清淡、快手" value="{{form.tagsText}}" data-key="tagsText" bindinput="onInput" />
-      </view>
+    <view class="field">
+      <view class="field-label">预计耗时（分钟，可选）</view>
+      <input class="field-input" type="number" placeholder="15" value="{{form.cookTime}}" data-key="cookTime" bindinput="onInput" />
     </view>
 
     <view class="field">
-      <view class="field-label">分步做法（每步一条，至少 1 步）</view>
+      <view class="field-label">分步做法（可选，每步一条）</view>
       <view class="step-row" wx:for="{{form.steps}}" wx:key="index">
         <text class="step-no">{{index + 1}}</text>
         <input class="field-input step-input" placeholder="这一小步做什么" value="{{item}}" data-index="{{index}}" bindinput="onStepInput" />

@@ -32,7 +32,6 @@ function buildDishPayload(event) {
   const imageFileID = str(event.imageFileID);
   if (!imageFileID) throw new Error('请先上传一张菜品图片');
   const steps = splitSteps(event.steps);
-  if (!steps.length) throw new Error('请至少填写 1 步做法');
   const category = CATEGORIES.indexOf(str(event.category)) >= 0 ? str(event.category) : '其他';
   const cook = Math.round(Number(event.cookTime) || 0);
   return {
@@ -41,8 +40,7 @@ function buildDishPayload(event) {
     imageFileID,
     ingredients: splitList(event.ingredients, 30),
     steps,
-    cookTime: cook > 0 ? Math.min(cook, 600) : 0,
-    tags: splitList(event.tags, 10)
+    cookTime: cook > 0 ? Math.min(cook, 600) : 0
   };
 }
 
