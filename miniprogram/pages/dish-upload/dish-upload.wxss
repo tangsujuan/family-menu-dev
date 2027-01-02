@@ -70,5 +70,5 @@
 }
 
 .fab {
-  bottom: 140rpx;
+  bottom: 200rpx;
 }
