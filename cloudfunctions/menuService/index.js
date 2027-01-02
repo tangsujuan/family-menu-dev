@@ -68,6 +68,8 @@ async function publishMenu(event) {
     orderWindowStart: startAt,
     orderDeadline: deadlineAt,
     status: 'published',
+    confirmed: false,
+    confirmedAt: null,
     updatedAt: db.serverDate()
   };
 
